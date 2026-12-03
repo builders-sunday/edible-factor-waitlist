@@ -73,9 +73,20 @@
     image.src = value.src; image.alt = value.alt;
     document.querySelector('.format-spec').textContent = value.text;
   }));
+  // Owners reach us by email today. Put the WhatsApp number here (digits only, with the country code, e.g. 919800000000)
+  // and the WhatsApp button and the pre-filled WhatsApp introduction appear; leave it empty to keep them hidden.
+  const WHATSAPP_NUMBER = '';
+  const CONTACT_EMAIL = 'ediblefactor@gmail.com';
+  const waLink = text => 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+  if (WHATSAPP_NUMBER) {
+    const wa = document.querySelector('[data-whatsapp]');
+    wa.href = waLink('Hello Edible Factor, I run a restaurant and would like to talk about Plate.');
+    wa.hidden = false;
+    document.querySelector('[data-form-help]').textContent = 'Prepare an introduction, then send it on WhatsApp or open it in your email app. Nothing is sent until you send it. No account or listing is created.';
+  }
   const form = document.querySelector('.claim-form');
   const message = document.getElementById('contact-message');
-  form.querySelectorAll('input').forEach(input => input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); message.textContent = ''; form.querySelector('[data-email-draft]').hidden = true; }));
+  form.querySelectorAll('input').forEach(input => input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); message.textContent = ''; form.querySelector('[data-email-draft]').hidden = true; form.querySelector('[data-whatsapp-draft]').hidden = true; }));
   form.addEventListener('submit', event => {
     event.preventDefault();
     const inputs = [...form.querySelectorAll('input')];
@@ -85,9 +96,16 @@
     const subject = 'Plate introduction: ' + restaurant;
     const body = 'Hello Edible Factor,\n\nI would like to explore Plate for ' + restaurant + ' in ' + area + '.\n\nPlease share a walkthrough and current setup and pricing information.\n\nThank you';
     const draft = form.querySelector('[data-email-draft]');
-    draft.href = 'mailto:hello@ediblefactor.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    draft.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     draft.hidden = false;
-    message.textContent = 'Your introduction is ready to open in your email app. Nothing has been sent. If your email app is unavailable, write to hello@ediblefactor.com.';
+    if (WHATSAPP_NUMBER) {
+      const waDraft = form.querySelector('[data-whatsapp-draft]');
+      waDraft.href = waLink(body.replace(/\n\n/g, '\n'));
+      waDraft.hidden = false;
+      message.textContent = 'Your introduction is ready to send on WhatsApp or open in your email app. Nothing has been sent.';
+    } else {
+      message.textContent = 'Your introduction is ready to open in your email app. Nothing has been sent. If your email app is unavailable, write to ' + CONTACT_EMAIL + '.';
+    }
   });
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   function setMotion() { document.querySelectorAll('svg').forEach(svg => { if (motion.matches && svg.pauseAnimations) svg.pauseAnimations(); else if (svg.unpauseAnimations) svg.unpauseAnimations(); }); }
