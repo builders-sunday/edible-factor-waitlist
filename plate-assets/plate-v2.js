@@ -31,6 +31,10 @@
       if (focus) button.focus();
     }
     buttons.forEach(button => button.addEventListener('click', () => select(button, false)));
+    document.querySelectorAll('[data-open-' + tabData + ']').forEach(link => link.addEventListener('click', () => {
+      const button = buttons.find(item => item.dataset[tabData] === link.getAttribute('data-open-' + tabData));
+      if (button) select(button, true);
+    }));
     list.addEventListener('keydown', event => {
       const index = buttons.indexOf(document.activeElement);
       if (index < 0) return;
@@ -111,18 +115,45 @@
   function setMotion() { document.querySelectorAll('svg').forEach(svg => { if (motion.matches && svg.pauseAnimations) svg.pauseAnimations(); else if (svg.unpauseAnimations) svg.unpauseAnimations(); }); }
   motion.addEventListener('change', setMotion); setMotion();
 
-  // Reveal once on entry. Content starts visible and remains readable without JS.
+  function revealHeading(heading) {
+    const text = heading.textContent;
+    let index = 0;
+    const hero = heading.tagName === 'H1';
+    const fragment = document.createDocumentFragment();
+    for (const word of text.split(/(\s+)/)) {
+      if (!word.trim()) {
+        fragment.append(word);
+        continue;
+      }
+      const group = document.createElement('span');
+      group.className = 'reveal-word';
+      group.setAttribute('aria-hidden', 'true');
+      for (const character of word) {
+        const letter = document.createElement('span');
+        letter.className = 'reveal-letter';
+        letter.style.setProperty('--reveal-delay', (hero ? 150 + index++ * 34 : Math.min(index++ * 20, 480)) + 'ms');
+        letter.textContent = character;
+        group.append(letter);
+      }
+      fragment.append(group);
+    }
+    heading.setAttribute('aria-label', text);
+    heading.replaceChildren(fragment);
+  }
+
+  // Reveal once on entry. Text stays in the document's normal reading order.
+  const headingSelector = 'main h1, main h2, main h3, main h4';
   if (!motion.matches && 'IntersectionObserver' in window) {
     const reveals = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         reveals.unobserve(entry.target);
-        if (!motion.matches && !entry.target.matches(':focus-within')) {
-          entry.target.classList.add('has-entered');
-        }
+        if (motion.matches || entry.target.matches(':focus-within')) continue;
+        if (entry.target.matches(headingSelector)) revealHeading(entry.target);
+        else entry.target.classList.add('has-entered');
       }
     }, { rootMargin: '0px 0px -6% 0px', threshold: .12 });
-    document.querySelectorAll('[data-reveal]').forEach(element => reveals.observe(element));
+    document.querySelectorAll(headingSelector + ', [data-reveal]').forEach(element => reveals.observe(element));
   }
 
   // The poster is always available. Fetch video only when playback is wanted.
@@ -138,7 +169,7 @@
   const mayPlay = () => inView && !document.hidden && !userPaused && !failed &&
     (optedIn || (film.dataset.manualPlay === undefined && !motion.matches && !connection?.saveData));
   function updateFilmButton() {
-    filmButton.textContent = failed ? 'Retry product tour' : (!film.paused ? 'Pause product tour' : 'Play product tour');
+    filmButton.textContent = failed ? 'Retry product tour' : (!film.paused ? 'Pause product tour' : film.ended ? 'Replay product tour' : 'Play product tour');
   }
   function syncFilm() {
     if (!mayPlay()) { film.pause(); updateFilmButton(); return; }
@@ -156,6 +187,7 @@
     media.dataset.playing = 'true'; updateFilmButton();
   });
   film.addEventListener('pause', updateFilmButton);
+  film.addEventListener('ended', () => { userPaused = true; updateFilmButton(); });
   film.addEventListener('error', () => { failed = true; media.dataset.playing = 'false'; updateFilmButton(); });
   filmButton.hidden = false;
   filmButton.addEventListener('click', () => {
