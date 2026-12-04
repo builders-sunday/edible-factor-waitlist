@@ -111,6 +111,20 @@
   function setMotion() { document.querySelectorAll('svg').forEach(svg => { if (motion.matches && svg.pauseAnimations) svg.pauseAnimations(); else if (svg.unpauseAnimations) svg.unpauseAnimations(); }); }
   motion.addEventListener('change', setMotion); setMotion();
 
+  // Reveal once on entry. Content starts visible and remains readable without JS.
+  if (!motion.matches && 'IntersectionObserver' in window) {
+    const reveals = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveals.unobserve(entry.target);
+        if (!motion.matches && !entry.target.matches(':focus-within')) {
+          entry.target.classList.add('has-entered');
+        }
+      }
+    }, { rootMargin: '0px 0px -6% 0px', threshold: .12 });
+    document.querySelectorAll('[data-reveal]').forEach(element => reveals.observe(element));
+  }
+
   // The poster is always available. Fetch video only when playback is wanted.
   const film = document.getElementById('hero-film');
   const filmButton = document.querySelector('.hero-play');
@@ -122,9 +136,9 @@
   let failed = false;
   let pendingPlay = false;
   const mayPlay = () => inView && !document.hidden && !userPaused && !failed &&
-    (optedIn || (!motion.matches && !connection?.saveData));
+    (optedIn || (film.dataset.manualPlay === undefined && !motion.matches && !connection?.saveData));
   function updateFilmButton() {
-    filmButton.textContent = failed ? 'Retry product loop' : (!film.paused ? 'Pause product loop' : 'Play product loop');
+    filmButton.textContent = failed ? 'Retry product tour' : (!film.paused ? 'Pause product tour' : 'Play product tour');
   }
   function syncFilm() {
     if (!mayPlay()) { film.pause(); updateFilmButton(); return; }
