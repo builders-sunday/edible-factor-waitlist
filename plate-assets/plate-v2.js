@@ -115,6 +115,22 @@
   function setMotion() { document.querySelectorAll('svg').forEach(svg => { if (motion.matches && svg.pauseAnimations) svg.pauseAnimations(); else if (svg.unpauseAnimations) svg.unpauseAnimations(); }); }
   motion.addEventListener('change', setMotion); setMotion();
 
+  const backgroundMotionButton = document.querySelector('.background-motion-toggle');
+  const hero = backgroundMotionButton.closest('.hero');
+  let backgroundPaused = false;
+  function updateBackgroundMotion() {
+    backgroundMotionButton.hidden = motion.matches;
+    if (motion.matches) delete hero.dataset.backgroundMotion;
+    else hero.dataset.backgroundMotion = backgroundPaused ? 'paused' : 'running';
+    backgroundMotionButton.textContent = backgroundPaused ? 'Resume background motion' : 'Pause background motion';
+  }
+  backgroundMotionButton.addEventListener('click', () => {
+    backgroundPaused = !backgroundPaused;
+    updateBackgroundMotion();
+  });
+  motion.addEventListener('change', updateBackgroundMotion);
+  updateBackgroundMotion();
+
   function revealHeading(heading) {
     const text = heading.textContent;
     let index = 0;
