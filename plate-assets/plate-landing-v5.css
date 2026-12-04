@@ -67,7 +67,7 @@
 }
 .hero-copy h1 {
   max-width: none;
-  font-size: clamp(1.25rem, 7.4vw, 8.2rem);
+  font-size: clamp(1.25rem, 7vw, 8.2rem);
   text-wrap: balance;
   word-spacing: .055em;
 }
@@ -85,15 +85,16 @@
   background: radial-gradient(ellipse at 85% 100%, #8c283f, transparent 62%), linear-gradient(140deg, #583140, #301722 65%);
   box-shadow: 0 24px 52px #10080b59;
 }
-.hero-media { box-shadow: none; }
+.hero .hero-media { aspect-ratio: 1280 / 850; box-shadow: none; }
 .hero-visual figcaption a { color: var(--ink); background: var(--paper); border-radius: 999px; padding: 10px 16px; min-height: 44px; }
 .hero-play { margin-bottom: 0; }
 .hero-play[hidden] { display: none !important; }
-.hero-visual figcaption { justify-content: center; padding-top: 14px; }
+.hero-visual figcaption { display: grid; justify-items: center; text-align: center; padding-top: 14px; }
+.hero-visual figcaption p { color: var(--ink); background: var(--paper); border-radius: 16px; padding: 8px 12px; }
 
 .workflow {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   padding-block: clamp(24px, 4vw, 56px);
 }
@@ -126,8 +127,10 @@
 .partner-note { font-size: .9rem; }
 .partner-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
+@media (max-width: 950px) { .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .workflow { grid-template-columns: 1fr; } }
 @media (max-width: 767px) {
-  .hero-grid, .workflow { grid-template-columns: 1fr; }
+  .hero-grid { grid-template-columns: 1fr; }
   .hero { background: linear-gradient(to bottom, #161013 27%, var(--paper) 63%); }
   .workflow a { border-radius: 18px; }
 }
@@ -197,3 +200,18 @@
 .claim h2 { font-size: min(var(--fs-h2), 8.5cqi); }
 .workflow h2 { font-size: min(1.55rem, 8cqi); }
 .room-pane h3 { font-size: min(1.6rem, 8.5cqi); }
+
+/* Preserve whole words while letters enter with Swimmerific's stagger. */
+.reveal-word { display: inline-block; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-letter {
+    display: inline-block;
+    animation: plate-letter-enter 640ms cubic-bezier(.23, 1, .32, 1) var(--reveal-delay) both;
+  }
+  .hero-copy .reveal-letter { animation-duration: 700ms; }
+  @keyframes plate-letter-enter {
+    from { opacity: 0; filter: blur(12px); transform: scale(1.45); }
+    40% { opacity: .85; filter: blur(3.5px); transform: scale(1.08); }
+    to { opacity: 1; filter: blur(0); transform: scale(1); }
+  }
+}
