@@ -5,14 +5,14 @@ import test from 'node:test';
 
 const source = readFileSync(new URL('../plate-assets/plate-v2.js', import.meta.url), 'utf8');
 const controller = source.slice(source.indexOf('  // The poster is always available.'), source.lastIndexOf('})();'));
-function fixture({ reduced = false, saveData = false, reject = false, deferred = false } = {}) {
+function fixture({ reduced = false, saveData = false, reject = false, deferred = false, manual = false } = {}) {
   const handlers = {};
   const events = {};
   const attrs = {};
   let observed;
   let finish;
   const film = {
-    paused: true, dataset: { src: '/test.mp4' }, loads: 0, plays: 0,
+    paused: true, dataset: { src: '/test.mp4', ...(manual ? { manualPlay: '' } : {}) }, loads: 0, plays: 0,
     addEventListener: (name, fn) => { handlers[name] = fn; },
     getAttribute: name => attrs[name], removeAttribute: name => { delete attrs[name]; },
     set src(value) { attrs.src = value; },
@@ -53,10 +53,16 @@ test('changed motion preference stops video and restores poster', async () => {
 });
 test('blocked autoplay keeps poster and offers play; network error offers retry', async () => {
   const f = fixture({ reject: true }); f.view(true); await tick(); assert.equal(f.media.dataset.playing, 'false');
-  f.film.paused = true; f.handlers.error(); assert.equal(f.button.textContent, 'Retry product loop');
+  f.film.paused = true; f.handlers.error(); assert.equal(f.button.textContent, 'Retry product tour');
   f.events.click(); await tick(); assert.equal(f.film.loads, 2);
 });
 test('pending playback cannot restart video after leaving viewport', async () => {
   const f = fixture({ deferred: true }); f.view(true); f.view(false); f.finish(); await tick();
   assert.equal(f.film.paused, true);
+});
+
+test('manual product tour stays on its poster until played', async () => {
+  const f = fixture({ manual: true }); f.view(true); await tick();
+  assert.equal(f.film.loads, 0);
+  f.events.click(); await tick(); assert.equal(f.film.paused, false);
 });

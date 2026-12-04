@@ -9,7 +9,7 @@
     document.documentElement.dataset.theme = theme;
     themeButton.textContent = theme === 'dark' ? 'Light' : 'Dark';
     themeButton.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' appearance');
-    document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#161c21' : '#e8eef1';
+    document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#151214' : '#f4f4f1';
   }
   applyTheme();
   themeButton.addEventListener('click', () => { chosenTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('plate-marketing-theme', chosenTheme); } catch {} applyTheme(); });
@@ -93,8 +93,8 @@
     const missing = inputs.find(input => !input.value.trim());
     if (missing) { missing.setAttribute('aria-invalid', 'true'); missing.setAttribute('aria-describedby', 'contact-message'); message.textContent = 'Please enter your ' + missing.getAttribute('aria-label').toLowerCase() + '.'; missing.focus(); return; }
     const [restaurant, area] = inputs.map(input => input.value.trim());
-    const subject = 'Plate introduction: ' + restaurant;
-    const body = 'Hello Edible Factor,\n\nI would like to explore Plate for ' + restaurant + ' in ' + area + '.\n\nPlease share a walkthrough and current setup and pricing information.\n\nThank you';
+    const subject = 'Plate walkthrough: ' + restaurant;
+    const body = 'Hello Edible Factor,\n\nI would like to explore Plate for ' + restaurant + ' in ' + area + '.\n\nPlease show us how our menu would work in Plate and Edible Factor, and share current setup and pricing information.\n\nThank you';
     const draft = form.querySelector('[data-email-draft]');
     draft.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     draft.hidden = false;
@@ -111,6 +111,20 @@
   function setMotion() { document.querySelectorAll('svg').forEach(svg => { if (motion.matches && svg.pauseAnimations) svg.pauseAnimations(); else if (svg.unpauseAnimations) svg.unpauseAnimations(); }); }
   motion.addEventListener('change', setMotion); setMotion();
 
+  // Reveal once on entry. Content starts visible and remains readable without JS.
+  if (!motion.matches && 'IntersectionObserver' in window) {
+    const reveals = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveals.unobserve(entry.target);
+        if (!motion.matches && !entry.target.matches(':focus-within')) {
+          entry.target.classList.add('has-entered');
+        }
+      }
+    }, { rootMargin: '0px 0px -6% 0px', threshold: .12 });
+    document.querySelectorAll('[data-reveal]').forEach(element => reveals.observe(element));
+  }
+
   // The poster is always available. Fetch video only when playback is wanted.
   const film = document.getElementById('hero-film');
   const filmButton = document.querySelector('.hero-play');
@@ -122,9 +136,9 @@
   let failed = false;
   let pendingPlay = false;
   const mayPlay = () => inView && !document.hidden && !userPaused && !failed &&
-    (optedIn || (!motion.matches && !connection?.saveData));
+    (optedIn || (film.dataset.manualPlay === undefined && !motion.matches && !connection?.saveData));
   function updateFilmButton() {
-    filmButton.textContent = failed ? 'Retry product loop' : (!film.paused ? 'Pause product loop' : 'Play product loop');
+    filmButton.textContent = failed ? 'Retry product tour' : (!film.paused ? 'Pause product tour' : 'Play product tour');
   }
   function syncFilm() {
     if (!mayPlay()) { film.pause(); updateFilmButton(); return; }
