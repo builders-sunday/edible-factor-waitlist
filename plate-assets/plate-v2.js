@@ -9,7 +9,7 @@
     document.documentElement.dataset.theme = theme;
     themeButton.textContent = theme === 'dark' ? 'Light' : 'Dark';
     themeButton.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' appearance');
-    document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#161c21' : '#e8eef1';
+    document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#121215' : '#f4f4f1';
   }
   applyTheme();
   themeButton.addEventListener('click', () => { chosenTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('plate-marketing-theme', chosenTheme); } catch {} applyTheme(); });
