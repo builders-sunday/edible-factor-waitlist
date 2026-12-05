@@ -1,5 +1,5 @@
 /**
- * EdibleFactor - Generic "Get notified" signup proxy (Cloudflare Pages Function)
+ * Edible Factor - Generic "Get notified" signup proxy (Cloudflare Pages Function)
  * -----------------------------------------------------------------------------
  * POST /api/notify
  * Body: { email, phone?, source?, url?, website? (honeypot) }

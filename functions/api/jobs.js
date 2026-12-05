@@ -1,5 +1,5 @@
 /**
- * EdibleFactor - Public job listings proxy (Cloudflare Pages Function)
+ * Edible Factor - Public job listings proxy (Cloudflare Pages Function)
  * -----------------------------------------------------------------------------
  * GET /api/jobs?role=<role slug>&category=<category slug>
  *               &scouter_restaurant_id=<id>&outlet_id=<id>   (all optional)

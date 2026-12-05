@@ -7,11 +7,11 @@
   <img src="https://img.shields.io/badge/host-Cloudflare_Pages-F6821F?logo=cloudflare&logoColor=white" alt="Cloudflare Pages">
 </p>
 
-# EdibleFactor: Waitlist Landing Page
+# Edible Factor: Waitlist Landing Page
 
 Apex marketing + waitlist for Edible Factor, the AI nutritional concierge for Bangalore diners.
 
-Single-page waitlist site for EdibleFactor. Static HTML + a single Cloudflare Pages Function for the form. No build step required.
+Single-page waitlist site for Edible Factor. Static HTML + a single Cloudflare Pages Function for the form. No build step required.
 
 ## What's in this folder
 

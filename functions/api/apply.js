@@ -1,5 +1,5 @@
 /**
- * EdibleFactor - Anonymous job application proxy (Cloudflare Pages Function)
+ * Edible Factor - Anonymous job application proxy (Cloudflare Pages Function)
  * -----------------------------------------------------------------------------
  * POST /api/apply
  * Body: { job_id, full_name, email, phone, experience_years?, languages?[],
