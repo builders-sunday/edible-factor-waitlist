@@ -1,6 +1,6 @@
 # capture-mockups
 
-Auto-captures iPhone-aspect screenshots of the live EdibleFactor app and
+Auto-captures iPhone-aspect screenshots of the live Edible Factor app and
 writes them to `../../mockups/*.webp` for the waitlist page.
 
 ## Why

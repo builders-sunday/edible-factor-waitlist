@@ -1,6 +1,6 @@
 {
-  "name": "edible·factor",
-  "short_name": "ediblefactor",
+  "name": "Edible Factor",
+  "short_name": "Edible Factor",
   "description": "Browse Bengaluru's restaurants with live calorie + budget tracking.",
   "start_url": "/",
   "scope": "/",

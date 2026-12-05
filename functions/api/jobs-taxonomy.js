@@ -1,5 +1,5 @@
 /**
- * EdibleFactor - Public job taxonomy proxy (Cloudflare Pages Function)
+ * Edible Factor - Public job taxonomy proxy (Cloudflare Pages Function)
  * -----------------------------------------------------------------------------
  * GET /api/jobs-taxonomy
  *

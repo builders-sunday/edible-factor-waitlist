@@ -1,5 +1,5 @@
 /**
- * EdibleFactor - Waitlist + engagement-funnel endpoint (Cloudflare Pages Function)
+ * Edible Factor - Waitlist + engagement-funnel endpoint (Cloudflare Pages Function)
  * -----------------------------------------------------------------------------
  * POST /api/waitlist
  *

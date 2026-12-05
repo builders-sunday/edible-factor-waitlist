@@ -1,4 +1,4 @@
-// Capture iPhone-aspect screenshots of the live EdibleFactor app for the
+// Capture iPhone-aspect screenshots of the live Edible Factor app for the
 // waitlist mockups. Drives Playwright's Chromium at iPhone 14 viewport
 // (393x852 @ DPR 3 = 1179x2556 native) with the guest cookie set so it
 // can reach protected routes without OAuth.
