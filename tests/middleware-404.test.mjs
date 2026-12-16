@@ -40,3 +40,11 @@ test('_routes.json sends every retired variant to the Function', () => {
   for (const p of ['/why-not-petpooja', '/why-not-petpooja.html', '/why-not-petpooja/']) assert.ok(include.includes(p), p);
   assert.ok(include.length <= 100);
 });
+
+test('project skills, instructions and tests stay internal', async () => {
+  const { include } = JSON.parse(readFileSync(new URL('../_routes.json', import.meta.url)));
+  for (const path of ['/.agents/skills/speckit-plan/SKILL.md', '/.specify/scripts/powershell/setup-plan.ps1', '/AGENTS.md', '/tests/waitlist.test.mjs']) {
+    assert.ok(include.includes(path) || include.includes('/' + path.split('/')[1] + '/*'));
+    assert.equal((await run(path)).status, 404);
+  }
+});

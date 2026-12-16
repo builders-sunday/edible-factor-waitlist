@@ -56,7 +56,7 @@ Cloudflare dashboard → your Pages project → **Custom domains** → add `edib
 
 ## Wire up the form storage
 
-The endpoint defaults to **log-only** (signups appear in `wrangler tail` / dashboard logs). Good for the first hours; move to real storage within a day.
+Email signup requires Loops. Without a configured API key, the form shows a retry message.
 
 ### Loops.so (recommended — free up to 1000 contacts)
 
@@ -118,7 +118,7 @@ wrangler pages dev .
 - Check Pages dashboard → Functions → real-time logs.
 
 **Form submits but nothing arrives**
-- If `LOOPS_API_KEY` isn't set, signups are log-only (visible in `wrangler tail`).
+- Without `LOOPS_API_KEY`, email signup returns 503. Existing contacts retain their email preferences.
 - If Loops is configured, check your Loops dashboard.
 
 **Page looks broken on mobile**
@@ -136,3 +136,7 @@ wrangler pages dev .
 ---
 
 *Made with care. Made in Bengaluru.*
+
+## Local signup checks
+
+Run `node --test tests/*.test.mjs`. For the Chrome integration set `EF_PUBLICATION_TEST=waitlist` in the backend publication test with the sibling Plate checkout, Chrome and disposable MongoDB. Ports 3000 and 9090 must be free. No live Loops credentials are used. The legacy phone-only route requires WAITLIST_KV. It stores the number, source and submission time under a digest key. The current feedback panel uses the Go API.

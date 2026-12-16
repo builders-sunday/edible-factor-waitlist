@@ -3669,11 +3669,11 @@ html.theme-light .bp-knob { left: 3px; }
         if (err) { err.textContent = msg; err.classList.remove('hidden'); }
         suc && suc.classList.add('hidden');
       };
-      const showSuccess = (position) => {
+      const showSuccess = (position, existing) => {
         if (suc) {
-          suc.textContent = position
-            ? `You're #${Number(position).toLocaleString()} on the list. Watch your inbox.`
-            : "You're on the list. Watch your inbox";
+          suc.textContent = existing ? "This address is already registered. Your email preferences are unchanged." : position
+            ? `You're #${Number(position).toLocaleString()} on the list.`
+            : "You're on the list.";
         }
         err && err.classList.add('hidden');
         suc && suc.classList.remove('hidden');
@@ -3694,7 +3694,7 @@ html.theme-light .bp-knob { left: 3px; }
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data?.ok) {
-          showSuccess(data.position);
+          showSuccess(data.position, data.existing);
           form.reset();
         } else if (res.status === 429) {
           showErr('Too many signups from here. Please try again in a bit');
@@ -4317,17 +4317,19 @@ html.theme-light #effPop.eff-pop{background:rgba(252,249,242,.94);border-color:r
       }
       contactSubmit.disabled = true;
       post({ stage: 'contact', email: okEmail ? email : '', phone: okPhone ? phone : '', website: hp })
-        .then(function (r){ return r.json().catch(function (){ return {}; }); })
+        .then(function (r){
+          if (!r.ok) throw new Error('Contact request failed');
+          return r.json();
+        })
         .then(function (d){
-          if (d && d.error) {
-            if (note) { note.hidden = false; note.className = 'eff-note is-err'; note.textContent = d.error; }
-            contactSubmit.disabled = false;
-            return;
-          }
+          if (d?.status !== 'success' || d?.data?.status !== 'ok') throw new Error('Contact not saved');
           markContactDone();
           showPanel(panelDone);
         })
-        .catch(function (){ markContactDone(); showPanel(panelDone); });
+        .catch(function (){
+          if (note) { note.hidden = false; note.className = 'eff-note is-err'; note.textContent = 'Could not save your details. Please try again.'; }
+          contactSubmit.disabled = false;
+        });
     });
 
     var skip = document.getElementById('effContactSkip');
