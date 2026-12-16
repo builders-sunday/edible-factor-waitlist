@@ -3,6 +3,10 @@
   "include": [
     "/api/*",
     "/.claude/*",
+    "/.agents/*",
+    "/.specify/*",
+    "/AGENTS.md",
+    "/tests/*",
     "/.drafts/*",
     "/.gitignore",
     "/.env",

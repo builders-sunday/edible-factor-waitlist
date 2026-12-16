@@ -27,7 +27,7 @@
  *
  * Workers runtime only: no Node APIs.
  */
-const INTERNAL = /^\/(?:\.(?!well-known(?:\/|$))[^/]*|docs|scripts|tools)(?:\/|$)|\.(?:md|mjs)$/i;
+const INTERNAL = /^\/(?:\.(?!well-known(?:\/|$))[^/]*|docs|scripts|tools|tests)(?:\/|$)|\.(?:md|mjs)$/i;
 const RETIRED = /^\/why-not-petpooja(?:\.html)?\/?$/i;
 
 // _headers rules are not applied to Function responses, so the /* block

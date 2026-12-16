@@ -18,8 +18,8 @@
  * byte-for-byte. `sid` is a client-generated session id that threads all three
  * stages so the funnel can be joined downstream before any PII exists.
  *
- * STORAGE: defaults to log-only. Set LOOPS_API_KEY to forward email signups to
- * Loops.so; SLACK_WEBHOOK_URL to mirror activity to Slack. Both optional.
+ * STORAGE: email signup requires LOOPS_API_KEY to save contacts in
+ * Loops. SLACK_WEBHOOK_URL is an optional activity mirror.
  *
  * SECURITY (all stages): honeypot short-circuit, KV rate limit (strict 3/hour on
  * contact, lenient 30/hour on cheap tap/chips events), and Turnstile siteverify
@@ -145,7 +145,7 @@ function sendLoopsConfirmation(env, waitUntil, email, position) {
     }),
   })
     .then(async (r) => {
-      if (!r.ok) console.error('[waitlist] Loops confirmation failed:', r.status, await r.text().catch(() => ''));
+      if (!r.ok) console.error('[waitlist] Loops confirmation failed:', r.status);
     })
     .catch((e) => console.error('[waitlist] Loops confirmation error:', e));
   if (typeof waitUntil === 'function') waitUntil(p);
@@ -204,8 +204,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const token = (body?.['cf-turnstile-response'] || body?.turnstile || '').toString();
 
   const hasEmail = email && EMAIL_RE.test(email) && email.length <= 200;
-  const hasPhone = phone && PHONE_RE.test(phone);
-  if (!hasEmail && !hasPhone) {
+  const hasPhone = phone && PHONE_RE.test(phone) && phone.replace(/\D/g, '').length >= 7;
+  if ((email && !hasEmail) || (phone && !hasPhone) || (!hasEmail && !hasPhone)) {
     return json({ error: 'Enter a valid email or phone number.' }, 400, cors);
   }
 
@@ -222,9 +222,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const signup = { email: email || null, phone: phone || null, sid, source, ts: new Date().toISOString(), ua, ip, referer };
 
   try {
-    // Only email addresses go to Loops; a phone-only supporter is logged/Slacked
-    // (Loops is an email audience). Extend here if an SMS list is added later.
-    if (hasEmail && env.LOOPS_API_KEY) {
+    // The current phone form uses the Go contact endpoint. Keep the legacy
+    // endpoint honest when a phone-only request has no storage binding.
+    if (hasEmail && !env.LOOPS_API_KEY) {
+      return json({ error: 'Email signup is temporarily unavailable.' }, 503, cors);
+    }
+    if (hasEmail) {
       const r = await fetch('https://app.loops.so/api/v1/contacts/create', {
         method: 'POST',
         headers: {
@@ -233,12 +236,22 @@ export async function onRequestPost({ request, env, waitUntil }) {
         },
         body: JSON.stringify({ email, source, userGroup: 'EdibleFactor Waitlist', sid }),
       });
-      if (!r.ok && r.status !== 409) {
-        console.error('Loops error:', r.status, await r.text());
-        throw new Error('Loops upstream failed');
+      if (r.status === 409) {
+        // Existing contacts can be unsubscribed. Never update consent or send
+        // a second confirmation just because the local position is missing.
+        const kv = env.WAITLIST_KV || env.RATE_LIMIT;
+        const position = Number(await kv?.get('wlq:pos:' + email).catch(() => null));
+        return json({ ok: true, existing: true, ...(position > 0 ? { position } : {}) }, 200, cors);
+      }
+      if (!r.ok || (await r.json()).success !== true) {
+        console.error('[waitlist] contact creation failed', r.status);
+        return json({ error: 'Could not save right now.' }, 502, cors);
       }
     } else {
-      console.log('[waitlist]', JSON.stringify(signup));
+      if (!env.WAITLIST_KV) return json({ error: 'Phone signup is temporarily unavailable.' }, 503, cors);
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(phone));
+      const key = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+      await env.WAITLIST_KV.put('wlq:phone:' + key, JSON.stringify({ phone, source, ts: signup.ts }));
     }
 
     // Assign a queue position (idempotent per email) and, for a NEW signup,
@@ -272,7 +285,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
     return json({ ok: true, ...(position != null ? { position } : {}), ...(alreadySubscribed ? { alreadySubscribed: true } : {}) }, 200, cors);
   } catch (err) {
-    console.error('[waitlist] error:', err);
+    console.error('[waitlist] storage unavailable');
     return json({ error: 'Could not save right now. Please try again shortly.' }, 500, cors);
   }
 }
