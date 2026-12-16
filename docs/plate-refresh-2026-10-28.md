@@ -89,4 +89,4 @@ Production performance and deployment evidence are recorded after release.
 
 The redesign does not connect telemetry or create a server-side onboarding
 pipeline. Today/Trends remain sample captures. The contact path prepares an
-email to hello@ediblefactor.com and says exactly what happens.
+email to ediblefactor@gmail.com and says exactly what happens.
