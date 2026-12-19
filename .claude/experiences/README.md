@@ -56,6 +56,8 @@ these sections:
 
 ## Index
 
+- [2026-12-20 - Design kit](2026-12-20-design-kit.md) - serve the original artwork in previews and downloads, pack the full set on request (#172).
+
 - [2026-11-05 - build-blog.mjs retired, blog/ is hand-edited](2026-11-05-retire-build-blog.md) - why the generator now exits instead of being brought up to date, with what a run did to main and to the reel clips branch.
 - [2026-11-05 - /why-not-petpooja removed](2026-11-05-remove-why-not-petpooja.md) - why a confidential client sales note was deleted rather than gated, why noindex never made it private, and the stale copy that outlived the delete.
 - [2026-11-03 - Blog hub split into six sections, eight posts added](2026-11-03-blog-sections.md) - why static sections with an anchor jump row beat a flat list or filter chips, the post to section mapping, what was and was not re-checked, and the pre-existing `/blog` to `/blog/` 308.

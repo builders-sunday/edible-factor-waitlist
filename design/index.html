@@ -3,830 +3,524 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Design language - Edible Factor brand kit</title>
+<title>Brand kit | Edible Factor</title>
 <meta name="description" content="The Edible Factor brand kit: the mark in every cut and format you need. Static and motion, backgroundless or framed, SVG and PNG. Use freely on anything you ship for or with us." />
 <link rel="canonical" href="https://ediblefactor.com/design" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';" />
-<link rel="icon" type="image/svg+xml" href="assets/ef-glyph.svg?v=2" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self';" />
+<link rel="icon" type="image/svg+xml" href="/design/assets/ef-glyph.svg?v=2" />
 
-<meta property="og:title" content="Design language - Edible Factor brand kit" />
+<meta property="og:title" content="Brand kit | Edible Factor" />
 <meta property="og:description" content="The Edible Factor mark in every cut and format. Static and motion, backgroundless or framed, SVG and PNG. Use freely." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ediblefactor.com/design" />
 
+<link rel="preload" as="font" href="/fonts/plus-jakarta-sans-var.woff2?v=1" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://ediblefactor.com/design/assets/ef-mark-framed-dark-1024.png">
+<meta name="theme-color" content="#100c10">
 <style>
 @font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus-jakarta-sans-var.woff2?v=1') format('woff2');font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus-jakarta-sans-rupee-var.woff2?v=1') format('woff2');font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+20B9}
 
-:root{
-  --void:#040407;
-  --coal:#0b0b11;
-  --panel:#101018;
-  --panel2:#15151f;
-  --ink:#eceaf3;
-  --ink-72:rgba(236,234,243,.72);
-  --ink-dim:#9693ac;
-  --ink-low:#7d799a;
-  --ink-28:rgba(236,234,243,.28);
-  --line:rgba(236,234,243,.09);
-  --line-2:rgba(236,234,243,.16);
-  --peri:#d95f52;
-  --peri-bright:#e8796b;
-  --calorie:#6eddf0;
-  --budget:#ff8a4a;
-  --paper:#edecf5;
-  --ease:cubic-bezier(.19,1,.22,1);
+:root{--paper:#faf4e8;--ink:#120e12;--wine:#8b1e2d;--peach:#ff9883;--ease:cubic-bezier(.18,.75,.16,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 'Plus Jakarta Sans',sans-serif;-webkit-font-smoothing:antialiased}
+button,a,select,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a,select{touch-action:manipulation}
+a{text-decoration:none}
+button{cursor:pointer;border:0;padding:0;background:none}
+button:disabled{cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #327abf;outline-offset:4px}
+figure,h1,h2,h3,p{margin:0}
+[hidden],.enhance{display:none!important}
+.skip{position:fixed;top:-100px;left:15px;z-index:10;padding:12px;background:var(--paper)}
+.skip:focus{top:12px}
+.wrap{width:min(1216px,88%);margin:auto}
+.intro{color:var(--paper);overflow:clip;background:radial-gradient(ellipse 52% 84% at 77% 55%,#942837 0%,#5c1528 36%,transparent 84%),linear-gradient(120deg,#0d0c11 16%,#1b0d17 71%,#300f1e)}
+.mast,.brand,nav,.cta,footer .wrap,.links,.sizes,.switch,.extras,.roles{display:flex;align-items:center}
+.mast,footer .wrap,.extras,.roles{justify-content:space-between}
+.mast{padding:30px 0}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.06em;gap:12px}
+nav,.cta,.extras>div{gap:clamp(18px,2.6vw,45px)}
+nav a,footer a,.cta a,.extras a,.textlink{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:650}
+nav a:hover,.cta a:not(.primary):hover,footer a:hover{color:var(--peach)}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(48px,7vh,95px) 0 clamp(88px,13vh,180px);min-height:min(82svh,900px)}
+h1,h2,.specimen{font-weight:750;line-height:1.06;letter-spacing:-.071em}
+h1{font-size:min(10.1vw,139px);margin-left:-.055em}
+h2{font-size:min(6.6vw,90px);margin-left:-.04em}
+p{line-height:1.55;max-width:54ch;text-wrap:pretty}
+.lead p,.chapter>p{font-size:clamp(17px,1.48vw,22px);letter-spacing:-.023em}
+.lead p{margin:26px 0 34px;color:#e9d6d9;max-width:32ch}
+.primary{padding:17px 28px;background:var(--paper);color:var(--ink);border-radius:60px;transition:transform .3s var(--ease),background .3s}
+.primary:hover{transform:translateY(-3px);background:var(--peach)}
+.object{position:relative;display:grid;justify-items:center;perspective:1100px}
+.stack{display:grid;place-items:center;width:100%;aspect-ratio:1.22;position:relative;isolation:isolate;perspective:1200px;touch-action:pan-y}
+.stack:before{content:"";position:absolute;bottom:-1%;left:12%;width:80%;height:20%;border-radius:50%;background:radial-gradient(ellipse,#100409ae,transparent 68%);transform:rotate(-8deg);transition:opacity .6s}
+.coaster{--x:0%;--y:0%;--r:0deg;--edge:#2f2628;position:absolute;width:62%;aspect-ratio:1;border-radius:23%;display:grid;place-items:center;background:var(--base);
+ box-shadow:inset 1px 2px 2px #fff6,inset -2px -2px 3px #0004,0 2px var(--edge),0 4px var(--edge),0 6px var(--edge),0 8px var(--edge),0 10px var(--edge),0 21px 22px #18050960,0 40px 42px #14030840;
+ transform:translate3d(var(--x),var(--y),0) rotateX(29deg) rotateY(-19deg) rotateZ(var(--r));transition:transform .85s var(--ease);overflow:hidden;pointer-events:none}
+.coaster:after{content:"";position:absolute;inset:0;background:linear-gradient(127deg,#fff2,transparent 43%,#0001 90%);border-radius:inherit}
+.coaster img{display:block;width:91%;height:auto;filter:drop-shadow(0 2px 1px #0005)}
+.red{--x:9%;--y:11%;--r:17deg;--base:#8b1e2d;--edge:#510c1a}
+.ivory{--x:1%;--y:1%;--r:1deg;--base:#fff1db;--edge:#b89c81}
+.face{--x:-7%;--y:-10%;--r:-14deg;--base:linear-gradient(150deg,#33333b,#101014 75%);--edge:#0a090d}
+.stack[aria-pressed=true] .red{--x:38%;--y:10%;--r:18deg}
+.stack[aria-pressed=true] .ivory{--x:0%;--y:-18%;--r:0deg}
+.stack[aria-pressed=true] .face{--x:-38%;--y:14%;--r:-18deg}
+.stack[aria-pressed=true] .coaster{transform:translate(var(--x),var(--y)) scale(.62) rotate(var(--r))}
+.spread{padding:13px 20px;color:#ffe9df;font-size:14px;font-weight:650;min-height:46px;background:#ffffff16;backdrop-filter:blur(12px);border-radius:40px;margin-top:14px}
+.chapter{padding-block:clamp(78px,9vw,142px)}
+.chapter>p{margin:24px 0 46px;opacity:.8}
+.switch{width:max-content;max-width:100%;border-radius:30px;padding:5px;background:#eae1d6;margin-bottom:30px}
+.switch button,.copy,.save,.sizes a{display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:26px;font-weight:650;font-size:14px}
+.switch button[aria-pressed=true],.save{background:var(--ink);color:var(--paper)}
+.pair,.contrast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3.5vw,60px)}
+.catalog+.catalog{margin-top:30px}
+.stage{display:grid;place-items:center;position:relative;border-radius:clamp(22px,3vw,45px);aspect-ratio:1.36;overflow:hidden}
+.ink{background:#15141b;color:var(--paper)}
+.paper{background:#e9dfd0}
+.stage img,.stage picture{width:43%;height:auto;transition:transform .48s var(--ease)}
+.stage picture img{width:100%;display:block}
+.stage:not(.qr *) img[src*="framed"],.stage img[src*="app-wine"]{border-radius:21%;box-shadow:0 15px 26px #24141822}
+.stage img[src*="glyph"]{width:29%}
+.lock{display:flex;justify-content:center;gap:3%;font-size:clamp(22px,3.25vw,43px);letter-spacing:-.07em}
+.lock img{width:16%}
+.links,.sizes{flex-wrap:wrap;gap:5px}
+.links{margin-top:14px}
+.links strong{margin-right:auto;letter-spacing:-.04em;font-size:clamp(17px,1.4vw,21px)}
+.sizes,.copy{font-size:14px}
+.sizes a{padding:0 12px}
+.sizes span{opacity:.7;margin-right:5px}
+.extras{margin-top:36px;gap:30px;flex-wrap:wrap}
+.extras>div{display:flex;flex-wrap:wrap}
+.extras a,.textlink,.copy{color:var(--wine)}
+#qr{background:#5a1126;color:var(--paper)}
+#qr .save{background:var(--paper);color:var(--wine)}
+#qr .copy{color:inherit}
+.qr .stage{aspect-ratio:1.12;background:radial-gradient(ellipse at 38% 10%,#c5514f,#8b263a)}
+.qr .ink{background:radial-gradient(ellipse at 38% 10%,#562037,#28091a)}
+.ticket{display:grid;place-items:center;width:60%;aspect-ratio: .89;background:#fffaf2;box-shadow:0 16px 28px #17080c45;transform:rotate(-7deg);transition:transform .6s var(--ease);position:relative}
+.ink .ticket{background:#101017;transform:rotate(7deg)}
+.ticket:before,.ticket:after{position:absolute;content:"";width:100%;height:10px;background:linear-gradient(45deg,transparent 50%,var(--slip,#fffaf2) 51%) 0 0/10px 10px;bottom:-9px}
+.ticket:before{top:-9px;transform:rotate(180deg)}
+.ink .ticket{--slip:#101017}
+.ticket img{width:82%}
+.qr figure:focus-within .ticket,.qr figure:hover .ticket{transform:rotate(0) scale(1.08)}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.paint{min-height:clamp(148px,16vw,233px);padding:clamp(14px,2vw,30px);border-radius:25px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s var(--ease)}
+.paint b{font-size:clamp(16px,1.65vw,24px);letter-spacing:-.05em}
+.paint span{font-variant-numeric:tabular-nums}
+.contrast{margin-top:54px;align-items:center}
+.sample{padding:32px 16px;font-size:clamp(26px,3.4vw,50px);font-weight:750;letter-spacing:-.065em;text-align:center;border-radius:25px}
+h3{font-size:24px;letter-spacing:-.05em}
+.contrast label{display:inline-block;margin:18px 15px 14px 0;font-size:14px}
+select{border:0;background:#ede2d5;border-radius:10px;display:block;min-height:44px;padding:8px;margin-top:6px}
+#ratio{display:block;font-weight:700}
+#type{background:#ebdacb}
+.typeset{display:flex;gap:25px;align-items:end;flex-wrap:wrap}
+.typeset label{font-size:14px;font-weight:650;flex:1 1 160px}
+.typeset .edit{flex:2 1 260px}
+.typeset output{float:right}
+input{width:100%;display:block;min-height:46px;accent-color:var(--wine);border:0;margin:6px 0 0}
+input[type=text]{background:#fffbf4;border-radius:14px;padding:10px 16px;font-size:16px}
+.specimen{font-size:min(84px,10vw);font-weight:700;padding-block:65px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.18;color:var(--wine)}
+.roles{align-items:start;gap:34px;margin-bottom:34px}
+.roles div{flex:1}
+.roles b{display:block;font-size:14px;opacity:.72;margin-bottom:12px}
+.roles strong{font-size:clamp(23px,2.4vw,34px);letter-spacing:-.055em}
+.roles span{font-size:20px}
+.roles div:nth-child(2) span{font-weight:400}
+footer{background:var(--ink);color:var(--paper);padding-block:50px}
+footer .wrap{flex-wrap:wrap;gap:22px}
+#notice{position:fixed;z-index:5;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:40px;padding:14px 23px;box-shadow:0 8px 26px #0003;text-align:center}
+#notice:empty{display:none}
+@media(hover:hover){
+ .copy:hover,.sizes a:hover,.extras a:hover,.textlink:hover{background:#b071791c}
+ .paint:hover{transform:translateY(-6px)}
+ .catalog figure:hover img{transform:scale(1.07)}
+ .stack[aria-pressed=false]:hover .face{--y:-15%;--r:-18deg}
 }
-
-*{box-sizing:border-box;margin:0;padding:0;}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
-body{
-  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  background:var(--void);
-  color:var(--ink);
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+@media(max-width:840px){
+ .hero,.pair,.contrast{grid-template-columns:1fr}
+ .hero{text-align:center;padding:50px 0 55px;gap:36px}
+ .lead p{margin:20px auto 24px}
+ h1{font-size:17vw}
+ h2{font-size:9.8vw}
+ .cta{justify-content:center}
+ .object{width:min(100%,510px);margin:auto}
+ .intro{background:radial-gradient(ellipse 78% 48% at 50% 77%,#922438,transparent 86%),#140e15}
+ .switch{margin-inline:auto}
+ .palette{grid-template-columns:1fr 1fr}
+ .lock{font-size:6.6vw}
+ .pair{gap:32px}
+ .stage{aspect-ratio:1.5}
+ .qr .stage{aspect-ratio:1.2}
+ .extras{gap:10px}
+ .roles{flex-direction:column}
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.04;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+@media(max-width:560px){
+ .wrap{width:90%}
+ .mast{padding:20px 0;flex-direction:column;gap:6px}
+ nav{width:100%;justify-content:space-around;gap:6px}
+ .hero{padding-top:24px;min-height:0}
+ .switch{width:100%;justify-content:space-between;padding:3px;flex-wrap:wrap}
+ .switch button{font-size:clamp(12px,3.4vw,14px);padding-inline:1.6vw}
+ .cta a{font-size:14px}
+ .primary{padding:14px 19px}
+ .links .copy,.save{padding-inline:11px;font-size:13px}
+ .sizes a{padding-inline:9px}
+ .typeset{gap:12px}
+ .typeset label{flex-basis:130px}
+ .typeset .edit{flex-basis:100%}
+ .chapter>p{margin:18px 0 28px}
+ .extras>div{gap:10px}
+ .extras a{font-size:14px}
+ .specimen{padding-block:42px}
 }
-img{max-width:100%;display:block;}
-a{color:inherit;text-decoration:none;}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
-:focus-visible{outline:2px solid var(--peri);outline-offset:3px;border-radius:4px;}
-
-.wrap{width:min(100% - 44px,1120px);margin-inline:auto;}
-.disp{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:.98;}
-.mono{font-family:'Plus Jakarta Sans', system-ui, sans-serif;}
-
-/* ---------------- header ---------------- */
-.head{
-  position:sticky;top:0;z-index:60;
-  background:linear-gradient(180deg,rgba(7,7,11,.92),rgba(7,7,11,.55));
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ @keyframes arrive{from{opacity:0;transform:translateY(16px)}}
+ .lead,.catalog:not([hidden]) .stage,.coaster{animation:arrive .55s var(--ease)}
+ .coaster{animation-name:unveil;animation-duration:.95s}
+ @keyframes unveil{from{transform:translateY(24px) rotate(-4deg) scale(.88);opacity:.2}}
+ @supports(animation-timeline:view()){
+  .chapter>h2{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 98%}
+ }
 }
-.head .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
-.brand{display:flex;align-items:center;gap:11px;}
-.brand img{width:28px;height:28px;}
-.brand b{font-family:'Plus Jakarta Sans';font-weight:700;font-size:16px;letter-spacing:-.01em;}
-.back{
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:11px;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--ink-dim);
-  display:inline-flex;align-items:center;gap:8px;transition:color .3s var(--ease);
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.cta{flex-wrap:wrap;row-gap:10px}
+#bundle{font-size:15px;font-weight:700}
+#bundle[aria-busy=true]{cursor:progress}
+@media(max-width:560px){#bundle{font-size:14px}}
+@media(max-width:360px){.switch button{padding-inline:4px;font-size:12px}.cta{gap:14px}}
+@media print{
+ .intro,footer,.switch,.copy,.sizes,.links,.typeset,.extras,#notice{display:none!important}
+ .catalog[hidden]{display:grid!important}
+ .stage,.paint,.sample{print-color-adjust:exact}
+ .chapter{padding:20px 0}
+ figure{break-inside:avoid}
+ .ticket{transform:none!important}
 }
-.back::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--peri);opacity:.8;}
-.back:hover{color:var(--ink);}
-
-/* ---------------- hero ---------------- */
-.hero{position:relative;padding:clamp(96px,17vw,190px) 0 clamp(56px,8vw,96px);overflow:hidden;}
-.hero::before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(48% 62% at 78% 8%,rgba(168,170,255,.15),transparent 60%);
-}
-.hero .wrap{position:relative;z-index:1;}
-.eyebrow{
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:11px;letter-spacing:.24em;
-  text-transform:uppercase;color:var(--peri-bright);
-}
-.hero h1{
-  font-family:'Plus Jakarta Sans';font-weight:700;
-  font-size:clamp(46px,8.6vw,108px);line-height:.92;letter-spacing:-.045em;
-  margin-top:22px;max-width:14ch;
-}
-.hero h1 span{color:var(--peri-bright);}
-.hero-sub{
-  color:var(--ink-72);font-size:clamp(16px,1.55vw,19px);
-  max-width:62ch;margin-top:26px;
-}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:34px;}
-.chip{
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:10.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-dim);
-  border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;
-}
-
-/* ---------------- section scaffold ---------------- */
-.sec{padding:clamp(64px,10vw,120px) 0;position:relative;z-index:1;border-top:1px solid var(--line);}
-.sec-head{max-width:64ch;margin-bottom:clamp(34px,5vw,56px);}
-.idx{
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:11px;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--peri);
-}
-.sec-head h2{
-  font-family:'Plus Jakarta Sans';font-weight:700;
-  font-size:clamp(30px,4.6vw,54px);line-height:1.02;letter-spacing:-.03em;
-  margin-top:16px;
-}
-.sec-head p{color:var(--ink-dim);font-size:16px;max-width:60ch;margin-top:18px;}
-.sec-head p b{color:var(--ink);font-weight:500;}
-
-/* ---------------- logo cards ---------------- */
-.mode-label{
-  display:flex;align-items:center;gap:12px;
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:11px;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--ink-dim);
-  margin:clamp(30px,4vw,48px) 0 18px;
-}
-.mode-label:first-of-type{margin-top:0;}
-.mode-label .pip{width:6px;height:6px;border-radius:50%;background:var(--peri);flex:none;}
-.mode-label--light .pip{background:var(--paper);}
-.mode-label--motion .pip{background:var(--calorie);}
-.mode-label--glyph .pip{background:var(--budget);}
-.mode-label::after{content:"";flex:1;height:1px;background:var(--line);}
-.logo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
-.logo-grid + .mode-label{margin-top:clamp(30px,4vw,48px);}
-.logo-grid.g3{grid-template-columns:repeat(3,1fr);}
-.logo-card{
-  border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);
-  transition:transform .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease);
-}
-.logo-card:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 26px 50px -30px #000;}
-.stage{
-  position:relative;aspect-ratio:5/4;display:flex;align-items:center;justify-content:center;overflow:hidden;
-}
-.stage .mark{width:clamp(78px,12vw,104px);height:auto;position:relative;z-index:1;}
-/* checkerboard = transparent background made visible */
-.stage-check{
-  background-color:#0d0e14;
-  background-image:
-    linear-gradient(45deg,rgba(236,234,243,.045) 25%,transparent 25%,transparent 75%,rgba(236,234,243,.045) 75%),
-    linear-gradient(45deg,rgba(236,234,243,.045) 25%,transparent 25%,transparent 75%,rgba(236,234,243,.045) 75%);
-  background-size:22px 22px;background-position:0 0,11px 11px;
-}
-.stage-check-light{
-  background-color:#e9e8f2;
-  background-image:
-    linear-gradient(45deg,rgba(16,16,24,.06) 25%,transparent 25%,transparent 75%,rgba(16,16,24,.06) 75%),
-    linear-gradient(45deg,rgba(16,16,24,.06) 25%,transparent 25%,transparent 75%,rgba(16,16,24,.06) 75%);
-  background-size:22px 22px;background-position:0 0,11px 11px;
-}
-.stage-void{background:#0a0b10;}
-.stage-void::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 55% at 50% 45%,rgba(168,170,255,.16),transparent 62%);}
-.stage-paper{background:var(--paper);}
-.stage-paper .mark,.stage-check-light .mark{filter:drop-shadow(0 18px 34px rgba(10,11,16,.4));}
-.stage-peri{background:var(--peri);}
-.stage-peri .mark{filter:drop-shadow(0 18px 36px rgba(10,11,16,.4));}
-.card-foot{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  padding:15px 18px 16px;border-top:1px solid var(--line);
-}
-.card-name{
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:11px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-dim);display:flex;align-items:center;gap:9px;padding-top:6px;
-}
-.badge{
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--peri-bright);border:1px solid rgba(168,170,255,.4);border-radius:999px;padding:2px 7px;
-}
-.badge--motion{color:var(--calorie);border-color:rgba(110,221,240,.42);}
-/* download rail */
-.dl{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end;}
-.act{
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ink-dim);border:1px solid var(--line-2);border-radius:999px;padding:8px 12px;
-  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
-  transition:color .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease);
-}
-.act:hover{color:var(--ink);border-color:var(--peri);}
-.act.is-copied{color:#0a0a12;background:var(--peri-bright);border-color:var(--peri-bright);}
-.act .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;}
-.act.is-copied .dot{opacity:1;}
-.png-rail{
-  display:inline-flex;align-items:center;gap:2px;
-  border:1px solid var(--line-2);border-radius:999px;padding:3px 4px 3px 11px;
-}
-.png-rail .lbl{font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-low);margin-right:4px;}
-.png-rail a{
-  font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:10px;letter-spacing:.04em;color:var(--ink-dim);
-  padding:5px 8px;border-radius:999px;transition:color .25s var(--ease),background .25s var(--ease);
-}
-.png-rail a:hover{color:#0a0a12;background:var(--peri-bright);}
-
-/* qr badge cards */
-.stage.qr-stage{aspect-ratio:1/1;padding:clamp(20px,3vw,40px);}
-.stage .mark.qr{width:min(84%,320px);height:auto;}
-
-/* JS-enhanced brand kit: inline live mark + static/background toggles.
-   Falls back to the plain <img> + download links when JS is off. */
-.stage .ef-live{width:clamp(78px,12vw,104px);height:auto;border-radius:20px;position:relative;z-index:1;display:block;}
-.stage-paper .ef-live{box-shadow:0 20px 40px -18px rgba(10,11,16,.55);}
-.stage-peri .ef-live{box-shadow:0 20px 42px -16px rgba(10,11,16,.5);}
-.stage-light .ef-live{box-shadow:0 20px 40px -18px rgba(10,11,16,.35);}
-.lockup-stage .ef-live{width:clamp(52px,8vw,72px);height:auto;border-radius:15px;display:block;}
-.act.is-on{color:#0a0a12;background:var(--peri);border-color:var(--peri);}
-.act.is-on:hover{color:#0a0a12;background:var(--peri-bright);border-color:var(--peri-bright);}
-.act.is-on .dot{opacity:1;}
-
-/* wide wordmark lockup */
-.lockup{
-  grid-column:1 / -1;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);
-  transition:border-color .5s var(--ease),box-shadow .5s var(--ease);
-}
-.lockup:hover{border-color:var(--line-2);box-shadow:0 26px 50px -30px #000;}
-.lockup-stage{
-  position:relative;display:flex;align-items:center;gap:clamp(18px,3vw,34px);
-  padding:clamp(38px,7vw,72px) clamp(24px,5vw,56px);
-  background:radial-gradient(60% 120% at 12% 30%,rgba(168,170,255,.1),transparent 60%),var(--coal);
-}
-.lockup-stage img{width:clamp(52px,8vw,72px);height:auto;}
-.lockup-stage b{font-family:'Plus Jakarta Sans';font-weight:700;font-size:clamp(28px,5.4vw,56px);letter-spacing:-.035em;line-height:1;}
-.lockup--light .lockup-stage{background:radial-gradient(60% 120% at 12% 30%,rgba(168,170,255,.2),transparent 60%),var(--paper);}
-.lockup--light .lockup-stage b{color:#101018;}
-
-/* ---------------- colours ---------------- */
-.sw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
-.swatch{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);transition:transform .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease);}
-.swatch:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 24px 46px -30px #000;}
-.sw-block{position:relative;height:118px;display:flex;align-items:flex-start;justify-content:flex-end;padding:12px;}
-.sw-block::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none;}
-.sw-copy{font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:opacity .3s var(--ease);}
-.swatch:hover .sw-copy,.swatch:focus-visible .sw-copy{opacity:.7;}
-.sw-foot{padding:14px 16px 16px;border-top:1px solid var(--line);}
-.sw-name{font-family:'Plus Jakarta Sans';font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink);}
-.sw-hex{display:block;font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:11px;letter-spacing:.06em;color:var(--ink-low);margin-top:6px;text-transform:uppercase;transition:color .3s var(--ease);}
-.swatch.is-copied .sw-hex{color:var(--peri-bright);}
-
-/* ---------------- type specimens ---------------- */
-.specs{display:flex;flex-direction:column;gap:16px;}
-.spec{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:clamp(26px,4vw,40px);}
-.spec-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;}
-.spec-role{font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--peri);}
-.spec-w{font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-low);}
-.sample{margin-top:22px;color:var(--ink);}
-.spec.is-grotesk .sample{font-family:'Plus Jakarta Sans';font-weight:700;font-size:clamp(28px,5vw,54px);letter-spacing:-.03em;line-height:1.0;}
-.spec.is-inter .sample{font-family:'Plus Jakarta Sans';font-weight:400;font-size:clamp(22px,3.6vw,38px);letter-spacing:-.012em;line-height:1.18;color:var(--ink-72);max-width:24ch;}
-.spec.is-mono .sample{font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-weight:500;font-size:clamp(19px,3.1vw,32px);letter-spacing:.02em;line-height:1.1;}
-.spec-name{font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:12px;letter-spacing:.06em;color:var(--ink-dim);margin-top:26px;text-transform:uppercase;}
-.weights{display:flex;gap:clamp(20px,4vw,44px);flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--line);padding-top:22px;}
-.weights .w{display:flex;flex-direction:column;gap:8px;}
-.weights .aa{font-size:34px;line-height:1;color:var(--ink);}
-.spec.is-grotesk .aa{font-family:'Plus Jakarta Sans';}
-.spec.is-inter .aa{font-family:'Plus Jakarta Sans';}
-.spec.is-mono .aa{font-family:'Plus Jakarta Sans', system-ui, sans-serif;}
-.weights .wn{font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-low);}
-
-/* ---------------- footer ---------------- */
-.foot{position:relative;z-index:1;border-top:1px solid var(--line);background:var(--void);padding:clamp(48px,7vw,72px) 0 clamp(40px,6vw,60px);overflow:hidden;}
-.foot .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative;z-index:1;}
-.foot .fbrand{display:flex;align-items:center;gap:11px;}
-.foot .fbrand img{width:26px;height:26px;}
-.foot .fbrand b{font-family:'Plus Jakarta Sans';font-weight:700;font-size:15px;letter-spacing:-.01em;}
-.foot .fnote{font-family:'Plus Jakarta Sans', system-ui, sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-low);text-align:right;line-height:1.9;}
-.foot .fnote a{color:var(--ink-dim);}
-.foot .fnote a:hover{color:var(--peri-bright);}
-.watermark{position:absolute;right:-2vw;bottom:-3.2vw;z-index:0;pointer-events:none;font-family:'Plus Jakarta Sans';font-weight:700;font-size:clamp(120px,26vw,340px);line-height:.7;letter-spacing:-.05em;color:var(--panel2);opacity:.7;user-select:none;}
-
-/* ---------------- reveal ---------------- */
-.rise{opacity:0;transform:translateY(26px);}
-.rise.in{opacity:1;transform:none;transition:opacity .9s var(--ease),transform 1s var(--ease);}
-
-/* ---------------- responsive ---------------- */
-@media (max-width:900px){.logo-grid,.logo-grid.g3{grid-template-columns:1fr 1fr;}.sw-grid{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:560px){.logo-grid,.logo-grid.g3{grid-template-columns:1fr;}.sw-grid{grid-template-columns:1fr 1fr;}.card-foot{gap:12px;}.dl{justify-content:flex-start;}.lockup-stage{flex-direction:column;align-items:flex-start;}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation:none!important;transition:none!important;}.rise{opacity:1!important;transform:none!important;}}
+.pause{grid-column:1/-1;justify-self:start;min-height:44px;background:#eae1d6;padding:8px 22px;border-radius:40px;font-weight:650;font-size:14px}
+#notice{max-width:calc(100% - 30px);width:max-content}
 </style>
 </head>
-<body>
-
-<header class="head">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Edible Factor home"><img src="assets/ef-mark-on-dark.svg?v=2" alt="Edible Factor mark" /><b>Edible Factor</b></a>
-    <a class="back" href="https://ediblefactor.com">ediblefactor.com</a>
-  </div>
+<body id="top">
+<a class="skip" href="#marks">Skip to downloads</a>
+<main><div class="intro">
+<header class="wrap mast">
+  <a class="brand" href="/"><img src="/design/assets/ef-mark-on-dark.svg" width="40" height="40" alt="">Edible Factor</a>
+  <nav aria-label="Brand kit"><a href="#marks">Logos</a><a href="#qr">QR</a><a href="#colour">Colour</a><a href="#type">Type</a></nav>
 </header>
 
-<main>
-
-<!-- ===================== HERO ===================== -->
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow rise">/design</div>
-    <h1 class="rise">Design <span>language.</span></h1>
-    <p class="hero-sub rise">The brand kit: the Edible Factor mark in every cut and format you need. Static and motion, backgroundless or framed, plus the app glyph. Grab it as SVG when you can and PNG when you cannot. Use freely on anything you ship for or with us.</p>
-    <div class="hero-meta rise">
-      <span class="chip">01 / logo</span>
-      <span class="chip">02 / qr</span>
-      <span class="chip">03 / colours</span>
-      <span class="chip">04 / type</span>
-    </div>
-  </div>
+<section class="hero wrap">
+ <div class="lead">
+  <h1>Brand kit</h1>
+  <p>Putting Edible Factor on a menu, a window or a screen? Pick the artwork that fits.</p>
+  <div class="cta"><button class="primary enhance" id="bundle">Download kit</button><a href="#marks">Browse assets</a></div>
+ </div>
+ <div class="object">
+  <button class="stack" type="button" aria-label="Spread the brand coasters" aria-pressed="false" disabled>
+   <span class="coaster red"><img alt="" src="/design/assets/ef-app-wine.svg" width="256" height="256"></span>
+   <span class="coaster ivory"><img alt="" src="/design/assets/ef-mark-on-light.svg" width="256" height="256"></span>
+   <span class="coaster face"><img alt="" src="/design/assets/ef-mark-on-dark.svg" width="256" height="256" fetchpriority="high"></span>
+  </button>
+  <button class="spread enhance" aria-pressed="false">Spread the stack</button>
+ </div>
 </section>
 
-<!-- ===================== 01 / LOGO ===================== -->
-<section class="sec">
-  <div class="wrap">
-    <header class="sec-head rise">
-      <span class="idx">01 / logo</span>
-      <h2>The mark, every cut and format.</h2>
-      <p>One tile: the <b>E</b> and <b>F</b> set in Space Grotesk, a twin registration ring, four wine dots, and a single budget orange hairline splitting the letters. Every card below downloads as vector <b>SVG</b> or raster <b>PNG</b> at 256 to 2048px. The backgroundless cuts are fully transparent, shown here on a checker so you can see it. Reach for the ink that holds contrast on your surface.</p>
-    </header>
+</div>
+<div class="content">
+<section class="wrap chapter" id="marks">
+ <h2>The mark</h2>
+ <p>Two rings, four dots and a little orange between the E and F. Choose a clear mark for a photograph or a framed one for a busy background.</p>
+ <div class="switch enhance" role="group" aria-label="Logo format"><button aria-pressed="true" aria-controls="set0">Clear</button><button aria-pressed="false" aria-controls="set1">Framed</button><button aria-pressed="false" aria-controls="set2">Motion</button><button aria-pressed="false" aria-controls="set3">App</button><button aria-pressed="false" aria-controls="set4">Lockups</button></div>
+ <div class="pair catalog" id="set0"><figure>
+  <div class="stage ink"><img alt="Bone on clear" width="256" height="256" loading="lazy" src="/design/assets/ef-mark-on-dark.svg"></div>
+  <figcaption><div class="links"><strong>Bone on clear</strong><button class="enhance copy" data-svg="/design/assets/ef-mark-on-dark.svg" aria-label="Copy Bone on clear SVG">Copy SVG</button><a class="save" href="/design/assets/ef-mark-on-dark.svg" download>SVG</a></div><div class="sizes"><span>PNG</span><a href="/design/assets/ef-mark-on-dark-256.png" download aria-label="Bone on clear PNG 256 pixels">256</a><a href="/design/assets/ef-mark-on-dark-512.png" download aria-label="Bone on clear PNG 512 pixels">512</a><a href="/design/assets/ef-mark-on-dark-1024.png" download aria-label="Bone on clear PNG 1024 pixels">1024</a><a href="/design/assets/ef-mark-on-dark-2048.png" download aria-label="Bone on clear PNG 2048 pixels">2048</a></div></figcaption>
+</figure><figure>
+  <div class="stage paper"><img alt="Ink on clear" width="256" height="256" loading="lazy" src="/design/assets/ef-mark-on-light.svg"></div>
+  <figcaption><div class="links"><strong>Ink on clear</strong><button class="enhance copy" data-svg="/design/assets/ef-mark-on-light.svg" aria-label="Copy Ink on clear SVG">Copy SVG</button><a class="save" href="/design/assets/ef-mark-on-light.svg" download>SVG</a></div><div class="sizes"><span>PNG</span><a href="/design/assets/ef-mark-on-light-256.png" download aria-label="Ink on clear PNG 256 pixels">256</a><a href="/design/assets/ef-mark-on-light-512.png" download aria-label="Ink on clear PNG 512 pixels">512</a><a href="/design/assets/ef-mark-on-light-1024.png" download aria-label="Ink on clear PNG 1024 pixels">1024</a><a href="/design/assets/ef-mark-on-light-2048.png" download aria-label="Ink on clear PNG 2048 pixels">2048</a></div></figcaption>
+</figure></div>
+<div class="pair catalog" id="set1"><figure>
+  <div class="stage ink"><img alt="Dark frame" width="256" height="256" loading="lazy" src="/design/assets/ef-mark-framed-dark.svg"></div>
+  <figcaption><div class="links"><strong>Dark frame</strong><button class="enhance copy" data-svg="/design/assets/ef-mark-framed-dark.svg" aria-label="Copy Dark frame SVG">Copy SVG</button><a class="save" href="/design/assets/ef-mark-framed-dark.svg" download>SVG</a></div><div class="sizes"><span>PNG</span><a href="/design/assets/ef-mark-framed-dark-256.png" download aria-label="Dark frame PNG 256 pixels">256</a><a href="/design/assets/ef-mark-framed-dark-512.png" download aria-label="Dark frame PNG 512 pixels">512</a><a href="/design/assets/ef-mark-framed-dark-1024.png" download aria-label="Dark frame PNG 1024 pixels">1024</a><a href="/design/assets/ef-mark-framed-dark-2048.png" download aria-label="Dark frame PNG 2048 pixels">2048</a></div></figcaption>
+</figure><figure>
+  <div class="stage paper"><img alt="Light frame" width="256" height="256" loading="lazy" src="/design/assets/ef-mark-framed-light.svg"></div>
+  <figcaption><div class="links"><strong>Light frame</strong><button class="enhance copy" data-svg="/design/assets/ef-mark-framed-light.svg" aria-label="Copy Light frame SVG">Copy SVG</button><a class="save" href="/design/assets/ef-mark-framed-light.svg" download>SVG</a></div><div class="sizes"><span>PNG</span><a href="/design/assets/ef-mark-framed-light-256.png" download aria-label="Light frame PNG 256 pixels">256</a><a href="/design/assets/ef-mark-framed-light-512.png" download aria-label="Light frame PNG 512 pixels">512</a><a href="/design/assets/ef-mark-framed-light-1024.png" download aria-label="Light frame PNG 1024 pixels">1024</a><a href="/design/assets/ef-mark-framed-light-2048.png" download aria-label="Light frame PNG 2048 pixels">2048</a></div></figcaption>
+</figure></div>
+<div class="pair catalog" id="set2"><button class="enhance pause" aria-pressed="false">Pause motion</button><figure>
+  <div class="stage ink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/design/assets/ef-mark-motion-dark-512.png"><img alt="Bone in motion" width="256" height="256" loading="lazy" src="/design/assets/ef-mark-motion-dark.svg"></picture></div>
+  <figcaption><div class="links"><strong>Bone in motion</strong><button class="enhance copy" data-svg="/design/assets/ef-mark-motion-dark.svg" aria-label="Copy Bone in motion SVG">Copy SVG</button><a class="save" href="/design/assets/ef-mark-motion-dark.svg" download>SVG</a></div><div class="sizes"><span>Still PNG</span><a href="/design/assets/ef-mark-motion-dark-512.png" download aria-label="Bone in motion PNG 512 pixels">512</a><a href="/design/assets/ef-mark-motion-dark-1024.png" download aria-label="Bone in motion PNG 1024 pixels">1024</a></div></figcaption>
+</figure><figure>
+  <div class="stage paper"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/design/assets/ef-mark-motion-light-512.png"><img alt="Ink in motion" width="256" height="256" loading="lazy" src="/design/assets/ef-mark-motion-light.svg"></picture></div>
+  <figcaption><div class="links"><strong>Ink in motion</strong><button class="enhance copy" data-svg="/design/assets/ef-mark-motion-light.svg" aria-label="Copy Ink in motion SVG">Copy SVG</button><a class="save" href="/design/assets/ef-mark-motion-light.svg" download>SVG</a></div><div class="sizes"><span>Still PNG</span><a href="/design/assets/ef-mark-motion-light-512.png" download aria-label="Ink in motion PNG 512 pixels">512</a><a href="/design/assets/ef-mark-motion-light-1024.png" download aria-label="Ink in motion PNG 1024 pixels">1024</a></div></figcaption>
+</figure></div>
+<div class="pair catalog" id="set3"><figure>
+  <div class="stage ink"><img alt="Wine app icon" width="256" height="256" loading="lazy" src="/design/assets/ef-app-wine.svg"></div>
+  <figcaption><div class="links"><strong>Wine app icon</strong><button class="enhance copy" data-svg="/design/assets/ef-app-wine.svg" aria-label="Copy Wine app icon SVG">Copy SVG</button><a class="save" href="/design/assets/ef-app-wine.svg" download>SVG</a></div><div class="sizes"><span>PNG</span><a href="/design/assets/ef-app-wine-192.png" download aria-label="Wine app icon PNG 192 pixels">192</a><a href="/design/assets/ef-app-wine-512.png" download aria-label="Wine app icon PNG 512 pixels">512</a></div></figcaption>
+</figure><figure>
+  <div class="stage paper"><img alt="Dial glyph" width="256" height="256" loading="lazy" src="/design/assets/ef-glyph.svg"></div>
+  <figcaption><div class="links"><strong>Dial glyph</strong><button class="enhance copy" data-svg="/design/assets/ef-glyph.svg" aria-label="Copy Dial glyph SVG">Copy SVG</button><a class="save" href="/design/assets/ef-glyph.svg" download>SVG</a></div><div class="sizes"><span>PNG</span><a href="/design/assets/ef-glyph-64.png" download aria-label="Dial glyph PNG 64 pixels">64</a><a href="/design/assets/ef-glyph-128.png" download aria-label="Dial glyph PNG 128 pixels">128</a><a href="/design/assets/ef-glyph-256.png" download aria-label="Dial glyph PNG 256 pixels">256</a><a href="/design/assets/ef-glyph-512.png" download aria-label="Dial glyph PNG 512 pixels">512</a></div></figcaption>
+</figure></div>
+<div class="pair catalog" id="set4"><figure>
+  <div class="stage ink lock"><img alt="Dark lockup" width="256" height="256" loading="lazy" src="/design/assets/ef-mark-on-dark.svg"><b>Edible Factor</b></div>
+  <figcaption><div class="links"><strong>Dark lockup</strong><button class="enhance copy" data-svg="/design/assets/ef-mark-on-dark.svg" aria-label="Copy Dark lockup SVG">Copy SVG</button><a class="save" href="/design/assets/ef-mark-on-dark.svg" download>Mark SVG</a></div></figcaption>
+</figure><figure>
+  <div class="stage paper lock"><img alt="Light lockup" width="256" height="256" loading="lazy" src="/design/assets/ef-mark-on-light.svg"><b>Edible Factor</b></div>
+  <figcaption><div class="links"><strong>Light lockup</strong><button class="enhance copy" data-svg="/design/assets/ef-mark-on-light.svg" aria-label="Copy Light lockup SVG">Copy SVG</button><a class="save" href="/design/assets/ef-mark-on-light.svg" download>Mark SVG</a></div></figcaption>
+</figure></div>
 
-    <!-- Backgroundless / clear -->
-    <div class="mode-label mode-label--dark rise"><span class="pip" aria-hidden="true"></span>Backgroundless, clear</div>
-    <div class="logo-grid">
-      <figure class="logo-card rise">
-        <div class="stage stage-check"><img class="mark" src="assets/ef-mark-on-dark.svg?v=2" alt="Edible Factor bone-ink mark on transparency" /></div>
-        <figcaption class="card-foot">
-          <span class="card-name">Bone ink <span class="badge">clear</span></span>
-          <div class="dl">
-            <button class="act" type="button" data-copy-svg data-svg="assets/ef-mark-on-dark.svg?v=2" aria-label="Copy the bone-ink mark as SVG"><span class="dot" aria-hidden="true"></span><span class="t">Copy SVG</span></button>
-            <a class="act" href="assets/ef-mark-on-dark.svg?v=2" download="ef-mark-on-dark.svg">SVG</a>
-            <span class="png-rail"><span class="lbl">PNG</span><a href="assets/ef-mark-on-dark-512.png?v=2" download>512</a><a href="assets/ef-mark-on-dark-1024.png?v=2" download>1024</a><a href="assets/ef-mark-on-dark-2048.png?v=2" download>2048</a></span>
-          </div>
-        </figcaption>
-      </figure>
-      <figure class="logo-card rise">
-        <div class="stage stage-check-light"><img class="mark" src="assets/ef-mark-on-light.svg?v=2" alt="Edible Factor dark-ink mark on transparency" /></div>
-        <figcaption class="card-foot">
-          <span class="card-name">Dark ink <span class="badge">clear</span></span>
-          <div class="dl">
-            <button class="act" type="button" data-copy-svg data-svg="assets/ef-mark-on-light.svg?v=2" aria-label="Copy the dark-ink mark as SVG"><span class="dot" aria-hidden="true"></span><span class="t">Copy SVG</span></button>
-            <a class="act" href="assets/ef-mark-on-light.svg?v=2" download="ef-mark-on-light.svg">SVG</a>
-            <span class="png-rail"><span class="lbl">PNG</span><a href="assets/ef-mark-on-light-512.png?v=2" download>512</a><a href="assets/ef-mark-on-light-1024.png?v=2" download>1024</a><a href="assets/ef-mark-on-light-2048.png?v=2" download>2048</a></span>
-          </div>
-        </figcaption>
-      </figure>
-    </div>
-
-    <!-- Framed -->
-    <div class="mode-label mode-label--light rise"><span class="pip" aria-hidden="true"></span>Framed tile</div>
-    <div class="logo-grid">
-      <figure class="logo-card rise">
-        <div class="stage stage-void"><img class="mark" src="assets/ef-mark-framed-dark.svg?v=2" alt="Edible Factor mark framed on dark" /></div>
-        <figcaption class="card-foot">
-          <span class="card-name">Dark frame</span>
-          <div class="dl">
-            <button class="act" type="button" data-copy-svg data-svg="assets/ef-mark-framed-dark.svg?v=2" aria-label="Copy the dark framed mark as SVG"><span class="dot" aria-hidden="true"></span><span class="t">Copy SVG</span></button>
-            <a class="act" href="assets/ef-mark-framed-dark.svg?v=2" download="ef-mark-framed-dark.svg">SVG</a>
-            <span class="png-rail"><span class="lbl">PNG</span><a href="assets/ef-mark-framed-dark-512.png?v=2" download>512</a><a href="assets/ef-mark-framed-dark-1024.png?v=2" download>1024</a><a href="assets/ef-mark-framed-dark-2048.png?v=2" download>2048</a></span>
-          </div>
-        </figcaption>
-      </figure>
-      <figure class="logo-card rise">
-        <div class="stage stage-paper"><img class="mark" src="assets/ef-mark-framed-light.svg?v=2" alt="Edible Factor mark framed on light" /></div>
-        <figcaption class="card-foot">
-          <span class="card-name">Light frame</span>
-          <div class="dl">
-            <button class="act" type="button" data-copy-svg data-svg="assets/ef-mark-framed-light.svg?v=2" aria-label="Copy the light framed mark as SVG"><span class="dot" aria-hidden="true"></span><span class="t">Copy SVG</span></button>
-            <a class="act" href="assets/ef-mark-framed-light.svg?v=2" download="ef-mark-framed-light.svg">SVG</a>
-            <span class="png-rail"><span class="lbl">PNG</span><a href="assets/ef-mark-framed-light-512.png?v=2" download>512</a><a href="assets/ef-mark-framed-light-1024.png?v=2" download>1024</a><a href="assets/ef-mark-framed-light-2048.png?v=2" download>2048</a></span>
-          </div>
-        </figcaption>
-      </figure>
-    </div>
-
-    <!-- Motion -->
-    <div class="mode-label mode-label--motion rise"><span class="pip" aria-hidden="true"></span>Motion</div>
-    <div class="logo-grid">
-      <figure class="logo-card rise">
-        <div class="stage stage-check"><img class="mark" src="assets/ef-mark-motion-dark.svg?v=2" alt="Edible Factor animated mark, bone ink" /></div>
-        <figcaption class="card-foot">
-          <span class="card-name">Animated, bone <span class="badge badge--motion">motion</span></span>
-          <div class="dl">
-            <button class="act" type="button" data-copy-svg data-svg="assets/ef-mark-motion-dark.svg?v=2" aria-label="Copy the animated bone-ink mark as SVG"><span class="dot" aria-hidden="true"></span><span class="t">Copy SVG</span></button>
-            <a class="act" href="assets/ef-mark-motion-dark.svg?v=2" download="ef-mark-motion-dark.svg">SVG</a>
-            <span class="png-rail"><span class="lbl">Still</span><a href="assets/ef-mark-motion-dark-512.png?v=2" download>512</a><a href="assets/ef-mark-motion-dark-1024.png?v=2" download>1024</a></span>
-          </div>
-        </figcaption>
-      </figure>
-      <figure class="logo-card rise">
-        <div class="stage stage-check-light"><img class="mark" src="assets/ef-mark-motion-light.svg?v=2" alt="Edible Factor animated mark, dark ink" /></div>
-        <figcaption class="card-foot">
-          <span class="card-name">Animated, dark <span class="badge badge--motion">motion</span></span>
-          <div class="dl">
-            <button class="act" type="button" data-copy-svg data-svg="assets/ef-mark-motion-light.svg?v=2" aria-label="Copy the animated dark-ink mark as SVG"><span class="dot" aria-hidden="true"></span><span class="t">Copy SVG</span></button>
-            <a class="act" href="assets/ef-mark-motion-light.svg?v=2" download="ef-mark-motion-light.svg">SVG</a>
-            <span class="png-rail"><span class="lbl">Still</span><a href="assets/ef-mark-motion-light-512.png?v=2" download>512</a><a href="assets/ef-mark-motion-light-1024.png?v=2" download>1024</a></span>
-          </div>
-        </figcaption>
-      </figure>
-    </div>
-
-    <!-- Glyph + lockups -->
-    <div class="mode-label mode-label--glyph rise"><span class="pip" aria-hidden="true"></span>App glyph and lockups</div>
-    <div class="logo-grid g3">
-      <figure class="logo-card rise">
-        <div class="stage stage-void"><img class="mark" src="assets/ef-app-wine.svg" alt="Edible Factor wine app icon" style="width:clamp(72px,9vw,96px);border-radius:20%" /></div>
-        <figcaption class="card-foot">
-          <span class="card-name">Wine app icon</span>
-          <div class="dl">
-            <button class="act" type="button" data-copy-svg data-svg="assets/ef-app-wine.svg" aria-label="Copy wine app icon as SVG"><span class="dot" aria-hidden="true"></span><span class="t">Copy SVG</span></button>
-            <a class="act" href="assets/ef-app-wine.svg" download="ef-app-wine.svg">SVG</a>
-            <span class="png-rail"><span class="lbl">PNG</span><a href="assets/ef-app-wine-192.png" download>192</a><a href="assets/ef-app-wine-512.png" download>512</a></span>
-          </div>
-        </figcaption>
-      </figure>
-      <figure class="logo-card rise">
-        <div class="stage stage-void"><img class="mark" src="assets/ef-glyph.svg?v=2" alt="Edible Factor dial glyph" style="width:clamp(56px,8vw,76px)" /></div>
-        <figcaption class="card-foot">
-          <span class="card-name">Dial glyph</span>
-          <div class="dl">
-            <button class="act" type="button" data-copy-svg data-svg="assets/ef-glyph.svg?v=2" aria-label="Copy the dial glyph as SVG"><span class="dot" aria-hidden="true"></span><span class="t">Copy SVG</span></button>
-            <a class="act" href="assets/ef-glyph.svg?v=2" download="ef-glyph.svg">SVG</a>
-            <span class="png-rail"><span class="lbl">PNG</span><a href="assets/ef-glyph-128.png?v=2" download>128</a><a href="assets/ef-glyph-256.png?v=2" download>256</a><a href="assets/ef-glyph-512.png?v=2" download>512</a></span>
-          </div>
-        </figcaption>
-      </figure>
-
-      <figure class="lockup rise" style="grid-column:span 2">
-        <div class="lockup-stage">
-          <img src="assets/ef-mark-on-dark.svg?v=2" alt="Edible Factor mark" />
-          <b>Edible Factor</b>
-        </div>
-        <figcaption class="card-foot">
-          <span class="card-name">Wordmark lockup, dark</span>
-          <div class="dl">
-            <button class="act" type="button" data-copy-svg data-svg="assets/ef-mark-on-dark.svg?v=2" aria-label="Copy the mark as SVG"><span class="dot" aria-hidden="true"></span><span class="t">Copy mark SVG</span></button>
-            <a class="act" href="assets/ef-mark-on-dark.svg?v=2" download="ef-mark-on-dark.svg">Mark SVG</a>
-          </div>
-        </figcaption>
-      </figure>
-
-      <figure class="lockup lockup--light rise" style="grid-column:1 / -1">
-        <div class="lockup-stage">
-          <img src="assets/ef-mark-on-light.svg?v=2" alt="Edible Factor mark" />
-          <b>Edible Factor</b>
-        </div>
-        <figcaption class="card-foot">
-          <span class="card-name">Wordmark lockup, light</span>
-          <div class="dl">
-            <button class="act" type="button" data-copy-svg data-svg="assets/ef-mark-on-light.svg?v=2" aria-label="Copy the mark as SVG"><span class="dot" aria-hidden="true"></span><span class="t">Copy mark SVG</span></button>
-            <a class="act" href="assets/ef-mark-on-light.svg?v=2" download="ef-mark-on-light.svg">Mark SVG</a>
-          </div>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
+ <div class="extras"><p>SVG stays sharp at any size. The PNG sizes are in pixels. For motion, use the SVG.</p>
+ <div><a href="/design/assets/ef-mark.svg" download>Animated dark tile</a><a href="/design/assets/ef-mark-light.svg" download>Animated light tile</a></div></div>
 </section>
-
-<!-- ===================== 02 / QR BADGE ===================== -->
-<section class="sec">
-  <div class="wrap">
-    <header class="sec-head rise">
-      <span class="idx">02 / qr badge</span>
-      <h2>The scan badge, two cuts.</h2>
-      <p>The Edible Factor scan badge: a circular tile ringed with <b>EATS, FINANCE, ONE APP</b>, the mark at its centre, ediblefactor.com below. Vectorised to true <b>SVG</b> so it stays sharp at any print size, plus <b>PNG</b> from 512 to 1600px. Wine for light surfaces, ink for dark.</p>
-    </header>
-    <div class="logo-grid">
-      <figure class="logo-card rise">
-        <div class="stage stage-check-light qr-stage"><img class="mark qr" src="assets/ediblefactor-qr-wine.svg" alt="Edible Factor QR scan badge, wine cut on light" /></div>
-        <figcaption class="card-foot">
-          <span class="card-name">Wine</span>
-          <div class="dl">
-            <a class="act" href="assets/ediblefactor-qr-wine.svg" download="ediblefactor-qr-wine.svg"><span class="dot" aria-hidden="true"></span>SVG</a>
-            <span class="png-rail"><span class="lbl">PNG</span><a href="assets/ediblefactor-qr-wine-512.png" download>512</a><a href="assets/ediblefactor-qr-wine-1024.png" download>1024</a><a href="assets/ediblefactor-qr-wine-1600.png" download>1600</a></span>
-          </div>
-        </figcaption>
-      </figure>
-      <figure class="logo-card rise">
-        <div class="stage stage-void qr-stage"><img class="mark qr" src="assets/ediblefactor-qr-ink.svg?v=2" alt="Edible Factor QR scan badge, ink cut on dark" /></div>
-        <figcaption class="card-foot">
-          <span class="card-name">Ink</span>
-          <div class="dl">
-            <a class="act" href="assets/ediblefactor-qr-ink.svg?v=2" download="ediblefactor-qr-ink.svg"><span class="dot" aria-hidden="true"></span>SVG</a>
-            <span class="png-rail"><span class="lbl">PNG</span><a href="assets/ediblefactor-qr-ink-512.png?v=2" download>512</a><a href="assets/ediblefactor-qr-ink-1024.png?v=2" download>1024</a><a href="assets/ediblefactor-qr-ink-1600.png?v=2" download>1600</a></span>
-          </div>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
+<section id="qr"><div class="wrap chapter">
+ <h2>Ready for print</h2>
+ <p>Give the badge some room. Keep the space around the code clear and test a print at its final size before you order the whole batch.</p>
+ <div class="pair qr"><figure>
+  <div class="stage paper"><div class="ticket"><img alt="Wine badge" width="256" height="256" loading="lazy" src="/design/assets/ediblefactor-qr-wine.svg"></div></div>
+  <figcaption><div class="links"><strong>Wine badge</strong><button class="enhance copy" data-svg="/design/assets/ediblefactor-qr-wine.svg" aria-label="Copy Wine badge SVG">Copy SVG</button><a class="save" href="/design/assets/ediblefactor-qr-wine.svg" download>SVG</a></div><div class="sizes"><span>PNG</span><a href="/design/assets/ediblefactor-qr-wine-512.png" download aria-label="Wine badge PNG 512 pixels">512</a><a href="/design/assets/ediblefactor-qr-wine-1024.png" download aria-label="Wine badge PNG 1024 pixels">1024</a><a href="/design/assets/ediblefactor-qr-wine-1600.png" download aria-label="Wine badge PNG 1600 pixels">1600</a></div></figcaption>
+</figure><figure>
+  <div class="stage ink"><div class="ticket"><img alt="Ink badge" width="256" height="256" loading="lazy" src="/design/assets/ediblefactor-qr-ink.svg"></div></div>
+  <figcaption><div class="links"><strong>Ink badge</strong><button class="enhance copy" data-svg="/design/assets/ediblefactor-qr-ink.svg" aria-label="Copy Ink badge SVG">Copy SVG</button><a class="save" href="/design/assets/ediblefactor-qr-ink.svg" download>SVG</a></div><div class="sizes"><span>PNG</span><a href="/design/assets/ediblefactor-qr-ink-512.png" download aria-label="Ink badge PNG 512 pixels">512</a><a href="/design/assets/ediblefactor-qr-ink-1024.png" download aria-label="Ink badge PNG 1024 pixels">1024</a><a href="/design/assets/ediblefactor-qr-ink-1600.png" download aria-label="Ink badge PNG 1600 pixels">1600</a></div></figcaption>
+</figure></div>
+</div></section>
+<section class="wrap chapter" id="colour">
+ <h2>House colours</h2>
+ <p>Wine signs the mark. Cyan tracks calories. Orange tracks the budget. Select a colour to copy its hex value.</p>
+ <div class="palette"><button class="paint" style="background:#040407;color:#fff9ed" data-color="#040407" aria-label="Copy Void #040407"><b>Void</b><span>#040407</span></button><button class="paint" style="background:#0a0a11;color:#fff9ed" data-color="#0a0a11" aria-label="Copy Panel #0a0a11"><b>Panel</b><span>#0a0a11</span></button><button class="paint" style="background:#eceaf3;color:#100a0d" data-color="#eceaf3" aria-label="Copy Ink #eceaf3"><b>Ink</b><span>#eceaf3</span></button><button class="paint" style="background:#9693ac;color:#100a0d" data-color="#9693ac" aria-label="Copy Ink dim #9693ac"><b>Ink dim</b><span>#9693ac</span></button><button class="paint" style="background:#d95f52;color:#100a0d" data-color="#d95f52" aria-label="Copy Wine #d95f52"><b>Wine</b><span>#d95f52</span></button><button class="paint" style="background:#e8796b;color:#100a0d" data-color="#e8796b" aria-label="Copy Wine bright #e8796b"><b>Wine bright</b><span>#e8796b</span></button><button class="paint" style="background:#6eddf0;color:#100a0d" data-color="#6eddf0" aria-label="Copy Calorie cyan #6eddf0"><b>Calorie cyan</b><span>#6eddf0</span></button><button class="paint" style="background:#ff8a4a;color:#100a0d" data-color="#ff8a4a" aria-label="Copy Budget orange #ff8a4a"><b>Budget orange</b><span>#ff8a4a</span></button></div>
+ <div class="contrast enhance"><div class="sample">Lunch for two</div><div><h3>Check a pairing</h3>
+ <label>Text <select id="fg"></select></label><label>Surface <select id="bg"></select></label>
+ <output id="ratio" aria-live="polite"></output></div></div>
 </section>
+<section id="type"><div class="wrap chapter">
+ <h2>Plus Jakarta Sans</h2>
+ <p>The same typeface carries the name above the door and the price beside a dish. Try your own line.</p>
+ <div class="typeset enhance">
+  <label class="edit">Your sample<input type="text" maxlength="70" id="words" value="One more idli?" autocomplete="off"></label>
+  <label>Weight <output id="weightValue">700</output><input type="range" min="200" max="800" value="700" step="10" id="weight"></label>
+  <label>Size <output id="sizeValue">84 px</output><input type="range" min="22" max="120" value="84" id="size"></label>
+ </div>
+ <div class="specimen">One more idli?</div>
+ <div class="roles"><div><b>Display · 700</b><strong>Table for two</strong></div><div><b>Body · 400</b><span>Two crisp dosas with chutney and sambar.</span></div><div><b>Readout · 500</b><span>₹240 for two</span></div></div>
+ <a class="textlink" href="https://fonts.google.com/specimen/Plus+Jakarta+Sans">Get Plus Jakarta Sans</a>
+</div></section>
+</div>
+</main><footer><div class="wrap"><a class="brand" href="/"><img src="/design/assets/ef-mark-on-dark.svg" width="40" height="40" alt="">Edible Factor</a><p>Use these assets freely for work with Edible Factor.</p><a href="#top">Back to top</a></div></footer>
+<div id="notice" role="status"></div>
 
-<!-- ===================== 03 / COLOURS ===================== -->
-<section class="sec">
-  <div class="wrap">
-    <header class="sec-head rise">
-      <span class="idx">03 / colours</span>
-      <h2>Dark by default, wine on top.</h2>
-      <p>Wine is the brand hue and carries every accent. Calorie cyan and budget orange are the two meters, one plate read as two numbers. Nothing is pure black or pure white: every neutral is tinted toward the brand. <b>Click any swatch to copy its hex.</b></p>
-    </header>
-
-    <div class="sw-grid">
-      <button class="swatch" type="button" data-hex="#040407" aria-label="Copy Void hex, hash 040407">
-        <span class="sw-block" style="background:#040407;color:var(--ink)"><span class="sw-copy">copy</span></span>
-        <span class="sw-foot"><span class="sw-name">Void</span><span class="sw-hex">#040407</span></span>
-      </button>
-      <button class="swatch" type="button" data-hex="#0a0a11" aria-label="Copy Panel hex, hash 0a0a11">
-        <span class="sw-block" style="background:#0a0a11;color:var(--ink)"><span class="sw-copy">copy</span></span>
-        <span class="sw-foot"><span class="sw-name">Panel</span><span class="sw-hex">#0a0a11</span></span>
-      </button>
-      <button class="swatch" type="button" data-hex="#eceaf3" aria-label="Copy Ink hex, hash eceaf3">
-        <span class="sw-block" style="background:#eceaf3;color:#101018"><span class="sw-copy">copy</span></span>
-        <span class="sw-foot"><span class="sw-name">Ink</span><span class="sw-hex">#eceaf3</span></span>
-      </button>
-      <button class="swatch" type="button" data-hex="#9693ac" aria-label="Copy Ink dim hex, hash 9693ac">
-        <span class="sw-block" style="background:#9693ac;color:#101018"><span class="sw-copy">copy</span></span>
-        <span class="sw-foot"><span class="sw-name">Ink dim</span><span class="sw-hex">#9693ac</span></span>
-      </button>
-      <button class="swatch" type="button" data-hex="#d95f52" aria-label="Copy Wine hex, hash d95f52">
-        <span class="sw-block" style="background:#d95f52;color:#16130f"><span class="sw-copy">copy</span></span>
-        <span class="sw-foot"><span class="sw-name">Wine</span><span class="sw-hex">#d95f52</span></span>
-      </button>
-      <button class="swatch" type="button" data-hex="#e8796b" aria-label="Copy Wine bright hex, hash e8796b">
-        <span class="sw-block" style="background:#e8796b;color:#16130f"><span class="sw-copy">copy</span></span>
-        <span class="sw-foot"><span class="sw-name">Wine bright</span><span class="sw-hex">#e8796b</span></span>
-      </button>
-      <button class="swatch" type="button" data-hex="#6eddf0" aria-label="Copy Calorie cyan hex, hash 6eddf0">
-        <span class="sw-block" style="background:#6eddf0;color:#101018"><span class="sw-copy">copy</span></span>
-        <span class="sw-foot"><span class="sw-name">Calorie cyan</span><span class="sw-hex">#6eddf0</span></span>
-      </button>
-      <button class="swatch" type="button" data-hex="#ff8a4a" aria-label="Copy Budget orange hex, hash ff8a4a">
-        <span class="sw-block" style="background:#ff8a4a;color:#101018"><span class="sw-copy">copy</span></span>
-        <span class="sw-foot"><span class="sw-name">Budget orange</span><span class="sw-hex">#ff8a4a</span></span>
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== 04 / TYPE ===================== -->
-<section class="sec">
-  <div class="wrap">
-    <header class="sec-head rise">
-      <span class="idx">04 / type</span>
-      <h2>One family, every job.</h2>
-      <p>Plus Jakarta Sans sets the display, carries the body and stamps the labels and readouts. One family, self-hosted from /fonts.</p>
-    </header>
-
-    <div class="specs">
-      <div class="spec is-grotesk rise">
-        <div class="spec-top"><span class="spec-role">display</span><span class="spec-w">500 / 700</span></div>
-        <div class="sample">You are HOW you eat.</div>
-        <div class="spec-name">Plus Jakarta Sans</div>
-        <div class="weights">
-          <div class="w"><span class="aa" style="font-weight:500">Aa</span><span class="wn">Medium 500</span></div>
-          <div class="w"><span class="aa" style="font-weight:700">Aa</span><span class="wn">Bold 700</span></div>
-        </div>
-      </div>
-
-      <div class="spec is-inter rise">
-        <div class="spec-top"><span class="spec-role">body</span><span class="spec-w">300 / 400 / 500 / 600</span></div>
-        <div class="sample">Two budgets, tracked on one plate, every meal you eat out.</div>
-        <div class="spec-name">Plus Jakarta Sans</div>
-        <div class="weights">
-          <div class="w"><span class="aa" style="font-weight:300">Aa</span><span class="wn">Light 300</span></div>
-          <div class="w"><span class="aa" style="font-weight:400">Aa</span><span class="wn">Regular 400</span></div>
-          <div class="w"><span class="aa" style="font-weight:500">Aa</span><span class="wn">Medium 500</span></div>
-          <div class="w"><span class="aa" style="font-weight:600">Aa</span><span class="wn">Semibold 600</span></div>
-        </div>
-      </div>
-
-      <div class="spec is-mono rise">
-        <div class="spec-top"><span class="spec-role">labels</span><span class="spec-w">400 / 500</span></div>
-        <div class="sample">/ CALORIES · ₹ BUDGET · ONE PLATE</div>
-        <div class="spec-name">Plus Jakarta Sans</div>
-        <div class="weights">
-          <div class="w"><span class="aa" style="font-weight:400">Aa</span><span class="wn">Regular 400</span></div>
-          <div class="w"><span class="aa" style="font-weight:500">Aa</span><span class="wn">Medium 500</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="watermark" aria-hidden="true">EF</div>
-  <div class="wrap">
-    <div class="fbrand"><img src="assets/ef-mark-on-dark.svg?v=2" alt="Edible Factor mark" /><b>Edible Factor</b></div>
-    <div class="fnote">
-      Brand kit. Use freely.<br>
-      <a href="https://ediblefactor.com">ediblefactor.com</a>
-    </div>
-  </div>
-</footer>
 
 <script>
-(function(){
-  function legacyCopy(text){
-    try{
-      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
-      ta.style.position='absolute';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();
-      var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;
-    }catch(e){return false;}
+(() => {
+  'use strict'
+  const one = s => document.querySelector(s)
+  const all = s => [...document.querySelectorAll(s)]
+  const stack = one('.stack')
+  const spread = one('.spread')
+  function arrange() {
+    const open = stack.getAttribute('aria-pressed') !== 'true'
+    for (const button of [stack, spread]) button.setAttribute('aria-pressed', String(open))
+    spread.textContent = open ? 'Stack them up' : 'Spread the stack'
+    stack.setAttribute('aria-label', spread.textContent)
   }
-  function copyText(text){
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      return navigator.clipboard.writeText(text).then(function(){return true;}).catch(function(){return legacyCopy(text);});
+  stack.disabled = false
+  stack.addEventListener('click', arrange)
+  spread.addEventListener('click', arrange)
+  const switches = all('.switch button')
+  function showSet(active) {
+    for (const button of switches) {
+      button.setAttribute('aria-pressed', String(button === active))
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active
     }
-    return Promise.resolve(legacyCopy(text));
   }
-  function flip(btn,t,msg){
-    var prev=t.getAttribute('data-label')||t.textContent;t.setAttribute('data-label',prev);
-    t.textContent=msg;btn.classList.add('is-copied');
-    setTimeout(function(){t.textContent=prev;btn.classList.remove('is-copied');delete btn.dataset.busy;},1200);
-  }
-  document.querySelectorAll('[data-copy-svg]').forEach(function(btn){
-    var t=btn.querySelector('.t');var url=btn.getAttribute('data-svg');
-    btn.addEventListener('click',function(){
-      if(btn.dataset.busy)return;btn.dataset.busy='1';
-      fetch(url).then(function(r){if(!r.ok)throw new Error('x');return r.text();})
-        .then(function(svg){return copyText(svg);})
-        .then(function(ok){flip(btn,t,ok?'Copied':'Copy failed');})
-        .catch(function(){flip(btn,t,'Copy failed');});
-    });
-  });
-  document.querySelectorAll('[data-hex]').forEach(function(sw){
-    var out=sw.querySelector('.sw-hex');
-    sw.addEventListener('click',function(){
-      if(sw.dataset.busy)return;sw.dataset.busy='1';var hex=sw.getAttribute('data-hex');var prev=out.textContent;
-      copyText(hex).then(function(ok){
-        out.textContent=ok?'Copied':'Copy failed';sw.classList.add('is-copied');
-        setTimeout(function(){out.textContent=prev;sw.classList.remove('is-copied');delete sw.dataset.busy;},1200);
-      });
-    });
-  });
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var rises=document.querySelectorAll('.rise');
-  if(reduce||!('IntersectionObserver' in window)){rises.forEach(function(el){el.classList.add('in');});}
-  else{
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
-    },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
-    rises.forEach(function(el){io.observe(el);});
-  }
-})();
-</script>
+  switches.forEach((btn, i) => {
+    btn.addEventListener('click', () => showSet(btn))
+    btn.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+      event.preventDefault()
+      const next = switches[(i + (event.key === 'ArrowRight' ? 1 : -1) + switches.length) % switches.length]
+      showSet(next)
+      next.focus()
+    })
+  })
+  showSet(switches[0])
 
-<script>
-/* Brand-kit mark controls. Inlines each emblem SVG so every variant gets a
-   Static toggle (freeze the animation), a Background toggle (show/hide the
-   canvas fill), and Download as SVG or PNG that reflect both toggles. No-JS
-   users keep the plain <img> + the download links already in the markup. */
-(function () {
-  'use strict';
-  var SOURCES = { dark: 'assets/ef-mark.svg?v=2', light: 'assets/ef-mark-light.svg?v=2' };
-  var parsed = {}; // 'dark' | 'light' -> original parsed <svg>
+  const motion = one('.pause')
+  const preference = matchMedia('(prefers-reduced-motion: reduce)')
+  function pauseMotion(paused) {
+    for (const picture of all('#set2 picture')) {
+      const fallback = picture.querySelector('source')
+      const image = picture.querySelector('img')
+      if (!image.dataset.motion) image.dataset.motion = image.getAttribute('src')
+      fallback.media = 'not all'
+      image.src = paused ? fallback.getAttribute('srcset') : image.dataset.motion
+    }
+    motion.textContent = paused ? 'Play motion' : 'Pause motion'
+    motion.setAttribute('aria-pressed', String(paused))
+  }
+  motion.addEventListener('click', () => pauseMotion(motion.getAttribute('aria-pressed') !== 'true'))
+  preference.addEventListener?.('change', e => pauseMotion(e.matches))
+  pauseMotion(preference.matches)
 
-  function findBg(svg) {
-    var rects = svg.querySelectorAll('rect');
-    for (var i = 0; i < rects.length; i++) {
-      var r = rects[i];
-      var x = r.getAttribute('x'), y = r.getAttribute('y');
-      if (r.getAttribute('width') === '64' && r.getAttribute('height') === '64'
-          && (x === null || x === '0') && (y === null || y === '0')) {
-        return r;
+  let noticeTimer
+  function notify(message) {
+    const status = one('#notice')
+    status.textContent = message
+    clearTimeout(noticeTimer)
+    noticeTimer = setTimeout(() => { status.textContent = '' }, 2600)
+  }
+  async function copy(text, label) {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      const area = document.createElement('textarea')
+      area.value = text
+      area.style.cssText = 'position:fixed;top:0;opacity:0'
+      const previous = document.activeElement
+      document.body.append(area)
+      area.select()
+      let ok = false
+      try { ok = document.execCommand('copy') } catch {}
+      area.remove()
+      previous?.focus({preventScroll:true})
+      if (!ok) return notify('Clipboard unavailable. Use the file or hex value.')
+    }
+    notify(label + ' copied')
+  }
+
+  // Only read a file when requested. Keep the original download anchors intact.
+  async function read(url) {
+    const response = await fetch(url)
+    if (!response.ok) throw new Error('Missing artwork')
+    return response
+  }
+  for (const button of all('[data-svg]')) {
+    button.addEventListener('click', async () => {
+      try {
+        const text = await (await read(button.dataset.svg)).text()
+        if (!/<svg[\s>]/i.test(text)) throw new Error('Invalid artwork')
+        await copy(text, 'SVG')
+      } catch { notify('Could not copy. Try the SVG download.') }
+    })
+  }
+
+  // The files are already compressed PNGs or small vectors. A stored ZIP
+  // keeps the original bytes and avoids adding a compression library.
+  function archive(entries) {
+    const parts = [], directory = []
+    let offset = 0, directoryBytes = 0
+    const table = Uint32Array.from({length:256}, (_, value) => {
+      for (let i=0; i<8; i++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0)
+      return value
+    })
+    for (const [name, bytes] of entries) {
+      let checksum = -1
+      for (const byte of bytes) checksum = (checksum >>> 8) ^ table[(checksum ^ byte) & 255]
+      const filename = new TextEncoder().encode(name)
+      const header = new DataView(new ArrayBuffer(30))
+      header.setUint32(0, 0x04034b50, true)
+      header.setUint16(4, 20, true)
+      header.setUint16(12, 33, true)
+      header.setUint32(14, ~checksum, true)
+      header.setUint32(18, bytes.length, true)
+      header.setUint32(22, bytes.length, true)
+      header.setUint16(26, filename.length, true)
+      const listing = new DataView(new ArrayBuffer(46))
+      listing.setUint32(0, 0x02014b50, true)
+      listing.setUint16(4, 20, true)
+      new Uint8Array(listing.buffer, 6, 26).set(new Uint8Array(header.buffer, 4))
+      listing.setUint32(42, offset, true)
+      parts.push(header, filename, bytes)
+      directory.push(listing, filename)
+      offset += 30 + filename.length + bytes.length
+      directoryBytes += 46 + filename.length
+    }
+    const end = new DataView(new ArrayBuffer(22))
+    end.setUint32(0, 0x06054b50, true)
+    end.setUint16(8, entries.length, true)
+    end.setUint16(10, entries.length, true)
+    end.setUint32(12, directoryBytes, true)
+    end.setUint32(16, offset, true)
+    return new Blob([...parts, ...directory, end], {type:'application/zip'})
+  }
+  const bundle = one('#bundle')
+  bundle.addEventListener('click', async () => {
+    const urls = [...new Set(all('a[download]').map(link => link.getAttribute('href')))]
+    const files = []
+    bundle.disabled = true
+    bundle.setAttribute('aria-busy','true')
+    const label = bundle.textContent
+    try {
+      for (let n=0; n<urls.length; n+=4) {
+        bundle.textContent = 'Packing ' + n + ' of ' + urls.length
+        const group = await Promise.all(urls.slice(n,n+4).map(async url => {
+          const bytes = new Uint8Array(await (await read(url)).arrayBuffer())
+          const png = url.endsWith('.png')
+          if (png ? bytes[0] !== 137 || bytes[1] !== 80 : !/<svg[\s>]/i.test(new TextDecoder().decode(bytes.subarray(0,512)))) {
+            throw new Error('Bad artwork')
+          }
+          return [url.split('/').pop(), bytes]
+        }))
+        files.push(...group)
       }
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(archive(files))
+      link.download = 'Edible-Factor-Brand-Kit.zip'
+      document.body.append(link)
+      link.click()
+      link.remove()
+      setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+      notify(files.length + ' files packed')
+    } catch {
+      notify('Could not pack all files. Download one below or try again.')
+    } finally {
+      bundle.textContent = label
+      bundle.disabled = false
+      bundle.removeAttribute('aria-busy')
     }
-    return null;
+  })
+
+  const fg = one('#fg'), bg = one('#bg')
+  const paints = all('.paint')
+  for (const paint of paints) {
+    const hex = paint.dataset.color
+    paint.addEventListener('click', () => copy(hex, hex))
+    for (const list of [fg, bg]) list.add(new Option(paint.querySelector('b').textContent, hex))
   }
-
-  // Live preview: mutate the inlined svg in place to reflect the toggles.
-  function applyState(svg, st) {
-    var anim = svg.querySelectorAll('.ef-dot, .ef-ring');
-    for (var i = 0; i < anim.length; i++) anim[i].style.animation = st.stat ? 'none' : '';
-    var ring = svg.querySelector('.ef-ring');
-    if (ring) ring.style.strokeOpacity = st.stat ? '0.35' : '';
-    var bg = findBg(svg);
-    if (bg) bg.style.display = st.bg ? '' : 'none';
+  fg.selectedIndex = 2
+  bg.selectedIndex = 0
+  function luminance(hex) {
+    const [r,g,b] = hex.slice(1).match(/../g).map(pair => {
+      const n = parseInt(pair,16) / 255
+      return n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4
+    })
+    return .2126*r + .7152*g + .0722*b
   }
-
-  // Build a clean, standalone SVG string from the ORIGINAL (not the live node)
-  // with the chosen options baked in.
-  function buildSvg(variant, st, sizePx) {
-    var c = parsed[variant].cloneNode(true);
-    c.removeAttribute('class');
-    var bg = findBg(c);
-    if (bg && !st.bg) bg.parentNode.removeChild(bg);
-    if (st.stat) {
-      var style = c.querySelector('style');
-      if (style) style.parentNode.removeChild(style);
-      var dots = c.querySelectorAll('.ef-dot');
-      for (var i = 0; i < dots.length; i++) dots[i].removeAttribute('class');
-      var ring = c.querySelector('.ef-ring');
-      if (ring) { ring.setAttribute('stroke-opacity', '0.35'); ring.removeAttribute('class'); }
-    }
-    c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    // Scalable for the .svg download (viewBox only); explicit pixels for the
-    // PNG raster so the intermediate Image has real intrinsic dimensions.
-    if (sizePx) { c.setAttribute('width', String(sizePx)); c.setAttribute('height', String(sizePx)); }
-    return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(c);
+  function pair() {
+    const sample = one('.sample')
+    sample.style.color = fg.value
+    sample.style.backgroundColor = bg.value
+    const a = luminance(fg.value), b = luminance(bg.value)
+    const ratio = (Math.max(a,b) + .05) / (Math.min(a,b) + .05)
+    const result = ratio >= 4.5 ? 'AA for normal text' : ratio >= 3 ? 'AA for large text only' : 'Below AA for text'
+    one('#ratio').value = ratio.toFixed(2) + ' : 1 · ' + result
   }
+  for (const select of [fg, bg]) select.addEventListener('change', pair)
+  pair()
 
-  function fileBase(variant, st) {
-    return 'ef-mark' + (variant === 'light' ? '-light' : '') + (st.stat ? '-static' : '-animated') + (st.bg ? '' : '-nobg');
+  const words = one('#words'), size = one('#size'), weight = one('#weight')
+  function typeset() {
+    const specimen = one('.specimen')
+    specimen.textContent = words.value || words.defaultValue
+    specimen.style.fontSize = size.value + 'px'
+    specimen.style.fontWeight = weight.value
+    one('#weightValue').value = weight.value
+    one('#sizeValue').value = size.value + ' px'
   }
-
-  function saveBlob(blob, name) {
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = name;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-  }
-
-  function downloadSvg(variant, st) {
-    saveBlob(new Blob([buildSvg(variant, st)], { type: 'image/svg+xml' }), fileBase(variant, st) + '.svg');
-  }
-
-  function downloadPng(variant, st, onDone) {
-    var svgStr = buildSvg(variant, st);
-    var img = new Image();
-    img.onload = function () {
-      var size = 1024;
-      var canvas = document.createElement('canvas');
-      canvas.width = size; canvas.height = size;
-      var ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, size, size); // transparent when background is off
-      ctx.drawImage(img, 0, 0, size, size);
-      canvas.toBlob(function (blob) {
-        if (blob) saveBlob(blob, fileBase(variant, st) + '.png');
-        if (onDone) onDone(!!blob);
-      }, 'image/png');
-    };
-    img.onerror = function () { if (onDone) onDone(false); };
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
-  }
-
-  function actBtn(label, pressed) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'act';
-    if (pressed) b.setAttribute('aria-pressed', 'true');
-    b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="t"></span>';
-    b.querySelector('.t').textContent = label;
-    return b;
-  }
-
-  function flash(btn, msg) {
-    var t = btn.querySelector('.t');
-    var prev = t.textContent;
-    t.textContent = msg;
-    btn.classList.add('is-copied');
-    setTimeout(function () { t.textContent = prev; btn.classList.remove('is-copied'); }, 1100);
-  }
-
-  function enhanceCard(fig) {
-    var img = fig.querySelector('img');
-    if (!img) return;
-    /* The QR badges are their own artwork; replacing them with the live
-       glyph erased the QR from the scan-badge section entirely - shipped
-       that way on the violet build too, found during the wine regeneration. */
-    if (img.classList.contains('qr')) return;
-    var variant = /light/.test(img.getAttribute('src') || '') ? 'light' : 'dark';
-    if (!parsed[variant]) return;
-
-    var svg = parsed[variant].cloneNode(true);
-    svg.setAttribute('class', 'ef-live');
-    svg.removeAttribute('width');
-    svg.removeAttribute('height');
-    var alt = img.getAttribute('alt');
-    if (alt) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', alt); }
-    img.parentNode.replaceChild(svg, img);
-
-    var st = { stat: false, bg: true };
-    applyState(svg, st);
-
-    var acts = fig.querySelector('.acts');
-    if (!acts) return;
-    acts.innerHTML = '';
-
-    var bStatic = actBtn('Static', false);
-    var bBg = actBtn('Background', true);
-    bBg.classList.add('is-on'); // background on by default
-    var bSvg = actBtn('SVG', false);
-    var bPng = actBtn('PNG', false);
-
-    bStatic.addEventListener('click', function () {
-      st.stat = !st.stat;
-      bStatic.classList.toggle('is-on', st.stat);
-      bStatic.setAttribute('aria-pressed', st.stat ? 'true' : 'false');
-      applyState(svg, st);
-    });
-    bBg.addEventListener('click', function () {
-      st.bg = !st.bg;
-      bBg.classList.toggle('is-on', st.bg);
-      bBg.setAttribute('aria-pressed', st.bg ? 'true' : 'false');
-      applyState(svg, st);
-    });
-    bSvg.addEventListener('click', function () { downloadSvg(variant, st); flash(bSvg, 'Saved'); });
-    bPng.addEventListener('click', function () {
-      if (bPng.dataset.busy) return;
-      bPng.dataset.busy = '1';
-      flash(bPng, 'Rendering');
-      downloadPng(variant, st, function (ok) { delete bPng.dataset.busy; if (!ok) flash(bPng, 'Failed'); });
-    });
-
-    acts.appendChild(bStatic);
-    acts.appendChild(bBg);
-    acts.appendChild(bSvg);
-    acts.appendChild(bPng);
-  }
-
-  Promise.all([
-    fetch(SOURCES.dark).then(function (r) { return r.text(); }),
-    fetch(SOURCES.light).then(function (r) { return r.text(); })
-  ]).then(function (res) {
-    var p = new DOMParser();
-    parsed.dark = p.parseFromString(res[0], 'image/svg+xml').documentElement;
-    parsed.light = p.parseFromString(res[1], 'image/svg+xml').documentElement;
-    var cards = document.querySelectorAll('figure.logo-card, figure.lockup');
-    for (var i = 0; i < cards.length; i++) enhanceCard(cards[i]);
-  }).catch(function () { /* keep the no-JS <img> + download-link fallback */ });
-})();
+  if (matchMedia('(max-width: 560px)').matches) size.value = 44
+  for (const field of [words, size, weight]) field.addEventListener('input', typeset)
+  typeset()
+  all('.enhance').forEach(el => el.classList.remove('enhance'))
+})()
 </script>
 </body>
 </html>
